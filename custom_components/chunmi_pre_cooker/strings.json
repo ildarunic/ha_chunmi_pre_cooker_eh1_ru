@@ -1,0 +1,378 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Configure Chunmi Smart Pressure Cooker",
+        "description": "Automatically attempted to retrieve Token and device information from xiaomi_home. Click \"Submit\" to add the device.",
+        "data": {
+          "host": "Device IP Address",
+          "token": "Device Token (32-character hex)",
+          "did": "Device DID",
+          "name": "Device Display Name",
+          "model": "Device Model"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Failed to connect to the pressure cooker. Please check IP address and network communication.",
+      "unknown": "Unexpected error occurred."
+    },
+    "abort": {
+      "already_configured": "This device is already configured."
+    }
+  },
+  "entity": {
+    "select": {
+      "cook_mode": {
+        "name": "Cooking Mode",
+        "state": {
+          "white_rice": "White Rice",
+          "standard_rice": "Standard Rice",
+          "quick_rice": "Quick Rice",
+          "multigrain_rice": "Multigrain Rice",
+          "reheat_rice": "Reheat Rice",
+          "open_lid_saute": "Open-Lid Sauté",
+          "keep_warm": "Keep Warm",
+          "reheat": "Reheat",
+          "braised_pork_belly": "Braised Pork Belly",
+          "braised_ribs": "Braised Ribs",
+          "sweet_sour_ribs": "Sweet & Sour Ribs",
+          "steamed_ribs_black_bean": "Steamed Ribs with Black Bean",
+          "steamed_ribs_sticky_rice": "Steamed Ribs with Sticky Rice",
+          "stewed_ribs_potatoes": "Stewed Ribs with Potatoes",
+          "braised_pork": "Braised Pork",
+          "waterless_baked_ribs": "Waterless Baked Ribs",
+          "waterless_baked_chicken": "Waterless Baked Chicken",
+          "waterless_baked_beef_lamb": "Waterless Baked Beef & Lamb",
+          "braised_chicken_huangmen": "Braised Chicken (Huangmen)",
+          "chicken_stew_mushrooms": "Chicken Stew with Mushrooms",
+          "steamed_chicken_mushrooms": "Steamed Chicken with Mushrooms",
+          "braised_poultry": "Braised Poultry",
+          "braised_chicken_feet": "Braised Chicken Feet",
+          "braised_chicken_chestnuts": "Braised Chicken with Chestnuts",
+          "beer_duck": "Beer Duck",
+          "salted_duck": "Salted Duck",
+          "soy_sauce_duck_legs": "Braised Duck Legs in Soy Sauce",
+          "spicy_duck_necks": "Spicy Braised Duck Necks",
+          "braised_duck_feet_wings": "Braised Duck Feet & Wings",
+          "chicken_feet_soup_beans": "Chicken Feet Soup with Hyacinth Beans",
+          "beef_stew_potatoes": "Beef Stew with Potatoes",
+          "beef_brisket_tomatoes": "Beef Brisket with Tomatoes",
+          "braised_beef_stew": "Braised Beef Stew",
+          "spiced_beef_shank": "Spiced Beef Shank",
+          "stewed_beef_tendon": "Stewed Beef Tendon",
+          "braised_beef_bones": "Braised Beef Bones in Brown Sauce",
+          "braised_beef_mutton": "Braised Beef & Mutton",
+          "boiled_lamb_chops": "Boiled Lamb Chops",
+          "lamb_brisket_casserole": "Lamb Brisket Casserole with Tofu Skin",
+          "lamb_stew_radish": "Lamb Stew with Radish",
+          "braised_lamb_spine": "Braised Lamb Spine",
+          "rock_sugar_pork_shank": "Pork Shank in Rock Sugar Sauce",
+          "braised_pork_preserved_mustard": "Braised Pork with Preserved Mustard",
+          "pork_bones_sauerkraut": "Pork Bones with Sauerkraut",
+          "soy_braised_pork_bones": "Soy-Braised Pork Bones",
+          "steamed_pork_rice_flour": "Steamed Pork with Rice Flour",
+          "braised_pork_trotters": "Braised Pork Trotters",
+          "trotters_stew_soybeans": "Pork Trotters Stew with Soybeans",
+          "trotters_fermented_tofu": "Pork Trotters with Fermented Bean Curd",
+          "crystal_pork_skin_jelly": "Crystal Pork Skin Jelly",
+          "beans_and_tendons": "Beans & Tendons",
+          "rich_soup": "Rich Soup",
+          "fish_maw_chicken_soup": "Fish Maw Chicken Soup",
+          "hen_soup": "Simmered Hen Soup",
+          "silkie_chicken_cordyceps": "Silkie Chicken Soup with Cordyceps",
+          "ginseng_chicken_soup": "Ginseng Chicken Soup",
+          "pork_stomach_chicken_soup": "Pork Stomach Chicken Soup",
+          "pigeon_soup": "Pigeon Soup",
+          "duck_soup_dried_bamboo": "Duck Soup with Dried Bamboo Shoots",
+          "duck_soup_pickled_radish": "Duck Soup with Pickled Radish",
+          "duck_soup_solomonseal": "Duck Soup with Solomonseal",
+          "mutton_soup_angelica": "Mutton Soup with Angelica",
+          "clear_oxtail_soup": "Clear Oxtail Soup",
+          "beef_brisket_radish_soup": "Beef Brisket & Radish Soup",
+          "ribs_soup_sweet_corn": "Ribs Soup with Sweet Corn",
+          "ribs_soup_kelp": "Ribs Soup with Kelp",
+          "ribs_soup_barley": "Ribs Soup with Barley",
+          "ribs_soup_scallop": "Ribs Soup with Dried Scallop",
+          "pork_bone_soup_sea_coconut": "Pork Bone Soup with Sea Coconut",
+          "yan_du_xian_soup": "Yan Du Xian Spring Soup",
+          "bak_kut_teh": "Bak Kut Teh",
+          "borscht": "Borscht Soup",
+          "korean_gamjatang": "Korean Potato Pork Spine Soup",
+          "pineapple_bitter_melon_soup": "Pineapple Bitter Melon Soup",
+          "claypot_rice": "Claypot Rice",
+          "shanghai_vegetable_rice": "Shanghai Vegetable Rice",
+          "lamb_pilaf": "Lamb Pilaf",
+          "beef_braised_rice": "Beef Braised Rice",
+          "cured_meat_sticky_rice": "Cured Meat Sticky Rice",
+          "red_bean_rice": "Red Bean Rice",
+          "congee_preserved_egg_pork": "Congee with Preserved Egg & Pork",
+          "multigrain_congee": "Multigrain Congee",
+          "meiling_congee": "Meiling Soy Milk Congee",
+          "ribs_congee_scallop": "Ribs & Dried Scallop Congee",
+          "four_red_congee": "Four-Red Nourishing Congee",
+          "peanut_black_rice_congee": "Peanut Black Rice Congee",
+          "pumpkin_millet_congee": "Pumpkin Millet Congee",
+          "millet_congee": "Millet Congee",
+          "eight_treasure_congee": "Eight-Treasure Congee",
+          "salted_egg_pork_zongzi": "Salted Egg Yolk & Pork Zongzi",
+          "purple_rice_date_zongzi": "Purple Rice & Candied Date Zongzi",
+          "snow_pear_white_fungus": "Snow Pear with White Fungus",
+          "papaya_white_fungus_soup": "Papaya & White Fungus Sweet Soup",
+          "white_fungus_lotus_seed_soup": "White Fungus & Lotus Seed Sweet Soup",
+          "peach_gum_snow_lotus_seeds": "Peach Gum & Snow Lotus Seeds",
+          "sweet_osmanthus_lotus_root": "Sweet Osmanthus Stuffed Lotus Root",
+          "mung_bean_stuffed_lotus_root": "Mung Bean Stuffed Lotus Root",
+          "sweet_mung_bean_soup": "Sweet Mung Bean Soup",
+          "mung_bean_soup": "Mung Bean Soup",
+          "mung_bean_lotus_seed_soup": "Mung Bean & Lotus Seed Soup",
+          "tangerine_peel_red_bean_soup": "Tangerine Peel Red Bean Soup",
+          "red_bean_barley_drink": "Red Bean & Barley Drink",
+          "lemon_barley_water": "Lemon Barley Water",
+          "oatmeal_milk": "Oatmeal Milk",
+          "mango_black_rice_dessert": "Mango Black Rice Dessert",
+          "preserved_plum_kidney_beans": "Kidney Beans with Preserved Plum",
+          "steamed_sweet_potatoes": "Steamed Sweet Potatoes",
+          "mashed_potatoes": "Mashed Potatoes"
+        }
+      },
+      "taste": {
+        "name": "Taste Preference",
+        "state": {
+          "soft_fluffy": "Soft & Fluffy",
+          "tender": "Tender",
+          "soft_glutinous": "Soft & Glutinous",
+          "rich_fragrant": "Rich & Fragrant",
+          "thick": "Thick",
+          "standard": "Standard",
+          "chewy": "Chewy",
+          "firm": "Firm",
+          "compact": "Compact",
+          "clear": "Clear",
+          "springy": "Springy",
+          "tender_springy": "Tender & Springy",
+          "fresh": "Fresh"
+        }
+      }
+    },
+    "number": {
+      "holding_duration": {
+        "name": "Holding Duration"
+      }
+    },
+    "button": {
+      "start_cooking": {
+        "name": "Start Cooking"
+      },
+      "cancel_cooking": {
+        "name": "Stop Cooking"
+      },
+      "open_lid_juice": {
+        "name": "Open-Lid Sauté"
+      },
+      "keep_warm": {
+        "name": "Keep Warm"
+      }
+    },
+    "sensor": {
+      "status": {
+        "name": "Status",
+        "state": {
+          "standby": "Standby",
+          "cooking": "Cooking",
+          "keep_warm": "Keep Warm",
+          "delayed": "Reservation",
+          "paused": "Paused",
+          "completed": "Completed"
+        }
+      },
+      "phase": {
+        "name": "Cooking Phase",
+        "state": {
+          "idle": "Idle",
+          "preheating": "Preheating",
+          "waiting_lock": "Waiting for Lid Lock",
+          "pressurizing": "Pressurizing",
+          "holding_pressure": "Maintaining Pressure",
+          "depressurizing": "Depressurizing",
+          "keep_warm": "Keep Warm",
+          "completed": "Completed",
+          "pressure_relief_open": "Pressure Relieved (Open Lid)",
+          "waiting_open": "Waiting to Open Lid",
+          "adding_ingredients": "Adding Ingredients",
+          "waiting_continue": "Waiting to Resume"
+        }
+      },
+      "left_time": {
+        "name": "Remaining Time"
+      },
+      "temperature": {
+        "name": "Cooker Temperature"
+      },
+      "pressure": {
+        "name": "Current Pressure"
+      },
+      "current_menu": {
+        "name": "Current Recipe",
+        "state": {
+          "idle": "Idle",
+          "custom": "Custom mode",
+          "white_rice": "White Rice",
+          "standard_rice": "Standard Rice",
+          "quick_rice": "Quick Rice",
+          "multigrain_rice": "Multigrain Rice",
+          "reheat_rice": "Reheat Rice",
+          "open_lid_saute": "Open-Lid Sauté",
+          "keep_warm": "Keep Warm",
+          "reheat": "Reheat",
+          "braised_pork_belly": "Braised Pork Belly",
+          "braised_ribs": "Braised Ribs",
+          "sweet_sour_ribs": "Sweet & Sour Ribs",
+          "steamed_ribs_black_bean": "Steamed Ribs with Black Bean",
+          "steamed_ribs_sticky_rice": "Steamed Ribs with Sticky Rice",
+          "stewed_ribs_potatoes": "Stewed Ribs with Potatoes",
+          "braised_pork": "Braised Pork",
+          "waterless_baked_ribs": "Waterless Baked Ribs",
+          "waterless_baked_chicken": "Waterless Baked Chicken",
+          "waterless_baked_beef_lamb": "Waterless Baked Beef & Lamb",
+          "braised_chicken_huangmen": "Braised Chicken (Huangmen)",
+          "chicken_stew_mushrooms": "Chicken Stew with Mushrooms",
+          "steamed_chicken_mushrooms": "Steamed Chicken with Mushrooms",
+          "braised_poultry": "Braised Poultry",
+          "braised_chicken_feet": "Braised Chicken Feet",
+          "braised_chicken_chestnuts": "Braised Chicken with Chestnuts",
+          "beer_duck": "Beer Duck",
+          "salted_duck": "Salted Duck",
+          "soy_sauce_duck_legs": "Braised Duck Legs in Soy Sauce",
+          "spicy_duck_necks": "Spicy Braised Duck Necks",
+          "braised_duck_feet_wings": "Braised Duck Feet & Wings",
+          "chicken_feet_soup_beans": "Chicken Feet Soup with Hyacinth Beans",
+          "beef_stew_potatoes": "Beef Stew with Potatoes",
+          "beef_brisket_tomatoes": "Beef Brisket with Tomatoes",
+          "braised_beef_stew": "Braised Beef Stew",
+          "spiced_beef_shank": "Spiced Beef Shank",
+          "stewed_beef_tendon": "Stewed Beef Tendon",
+          "braised_beef_bones": "Braised Beef Bones in Brown Sauce",
+          "braised_beef_mutton": "Braised Beef & Mutton",
+          "boiled_lamb_chops": "Boiled Lamb Chops",
+          "lamb_brisket_casserole": "Lamb Brisket Casserole with Tofu Skin",
+          "lamb_stew_radish": "Lamb Stew with Radish",
+          "braised_lamb_spine": "Braised Lamb Spine",
+          "rock_sugar_pork_shank": "Pork Shank in Rock Sugar Sauce",
+          "braised_pork_preserved_mustard": "Braised Pork with Preserved Mustard",
+          "pork_bones_sauerkraut": "Pork Bones with Sauerkraut",
+          "soy_braised_pork_bones": "Soy-Braised Pork Bones",
+          "steamed_pork_rice_flour": "Steamed Pork with Rice Flour",
+          "braised_pork_trotters": "Braised Pork Trotters",
+          "trotters_stew_soybeans": "Pork Trotters Stew with Soybeans",
+          "trotters_fermented_tofu": "Pork Trotters with Fermented Bean Curd",
+          "crystal_pork_skin_jelly": "Crystal Pork Skin Jelly",
+          "beans_and_tendons": "Beans & Tendons",
+          "rich_soup": "Rich Soup",
+          "fish_maw_chicken_soup": "Fish Maw Chicken Soup",
+          "hen_soup": "Simmered Hen Soup",
+          "silkie_chicken_cordyceps": "Silkie Chicken Soup with Cordyceps",
+          "ginseng_chicken_soup": "Ginseng Chicken Soup",
+          "pork_stomach_chicken_soup": "Pork Stomach Chicken Soup",
+          "pigeon_soup": "Pigeon Soup",
+          "duck_soup_dried_bamboo": "Duck Soup with Dried Bamboo Shoots",
+          "duck_soup_pickled_radish": "Duck Soup with Pickled Radish",
+          "duck_soup_solomonseal": "Duck Soup with Solomonseal",
+          "mutton_soup_angelica": "Mutton Soup with Angelica",
+          "clear_oxtail_soup": "Clear Oxtail Soup",
+          "beef_brisket_radish_soup": "Beef Brisket & Radish Soup",
+          "ribs_soup_sweet_corn": "Ribs Soup with Sweet Corn",
+          "ribs_soup_kelp": "Ribs Soup with Kelp",
+          "ribs_soup_barley": "Ribs Soup with Barley",
+          "ribs_soup_scallop": "Ribs Soup with Dried Scallop",
+          "pork_bone_soup_sea_coconut": "Pork Bone Soup with Sea Coconut",
+          "yan_du_xian_soup": "Yan Du Xian Spring Soup",
+          "bak_kut_teh": "Bak Kut Teh",
+          "borscht": "Borscht Soup",
+          "korean_gamjatang": "Korean Potato Pork Spine Soup",
+          "pineapple_bitter_melon_soup": "Pineapple Bitter Melon Soup",
+          "claypot_rice": "Claypot Rice",
+          "shanghai_vegetable_rice": "Shanghai Vegetable Rice",
+          "lamb_pilaf": "Lamb Pilaf",
+          "beef_braised_rice": "Beef Braised Rice",
+          "cured_meat_sticky_rice": "Cured Meat Sticky Rice",
+          "red_bean_rice": "Red Bean Rice",
+          "congee_preserved_egg_pork": "Congee with Preserved Egg & Pork",
+          "multigrain_congee": "Multigrain Congee",
+          "meiling_congee": "Meiling Soy Milk Congee",
+          "ribs_congee_scallop": "Ribs & Dried Scallop Congee",
+          "four_red_congee": "Four-Red Nourishing Congee",
+          "peanut_black_rice_congee": "Peanut Black Rice Congee",
+          "pumpkin_millet_congee": "Pumpkin Millet Congee",
+          "millet_congee": "Millet Congee",
+          "eight_treasure_congee": "Eight-Treasure Congee",
+          "salted_egg_pork_zongzi": "Salted Egg Yolk & Pork Zongzi",
+          "purple_rice_date_zongzi": "Purple Rice & Candied Date Zongzi",
+          "snow_pear_white_fungus": "Snow Pear with White Fungus",
+          "papaya_white_fungus_soup": "Papaya & White Fungus Sweet Soup",
+          "white_fungus_lotus_seed_soup": "White Fungus & Lotus Seed Sweet Soup",
+          "peach_gum_snow_lotus_seeds": "Peach Gum & Snow Lotus Seeds",
+          "sweet_osmanthus_lotus_root": "Sweet Osmanthus Stuffed Lotus Root",
+          "mung_bean_stuffed_lotus_root": "Mung Bean Stuffed Lotus Root",
+          "sweet_mung_bean_soup": "Sweet Mung Bean Soup",
+          "mung_bean_soup": "Mung Bean Soup",
+          "mung_bean_lotus_seed_soup": "Mung Bean & Lotus Seed Soup",
+          "tangerine_peel_red_bean_soup": "Tangerine Peel Red Bean Soup",
+          "red_bean_barley_drink": "Red Bean & Barley Drink",
+          "lemon_barley_water": "Lemon Barley Water",
+          "oatmeal_milk": "Oatmeal Milk",
+          "mango_black_rice_dessert": "Mango Black Rice Dessert",
+          "preserved_plum_kidney_beans": "Kidney Beans with Preserved Plum",
+          "steamed_sweet_potatoes": "Steamed Sweet Potatoes",
+          "mashed_potatoes": "Mashed Potatoes"
+        }
+      },
+      "lid_status": {
+        "name": "Lid Status",
+        "state": {
+          "closed": "Closed",
+          "opened": "Open"
+        }
+      },
+      "lock_status": {
+        "name": "Lid Lock Status",
+        "state": {
+          "locked": "Locked",
+          "unlocked": "Unlocked"
+        }
+      }
+    }
+  },
+  "services": {
+    "start_cooking": {
+      "name": "Start Cooking",
+      "description": "Start a cooking program on the Chunmi electric pressure cooker.",
+      "fields": {
+        "mode": {
+          "name": "Cooking Mode",
+          "description": "Preset mode slug or Chinese name (e.g. white_rice, soup, 大米饭, 煲汤)."
+        },
+        "taste": {
+          "name": "Taste Preference",
+          "description": "Taste selection (0 or soft_glutinous/软糯, 1 or standard/适中, 2 or chewy/嚼劲)."
+        },
+        "duration": {
+          "name": "Holding Duration (Minutes)",
+          "description": "Custom holding pressure duration in minutes."
+        },
+        "cook_code": {
+          "name": "Custom Cook Code",
+          "description": "Chunmi 358-character Hex heating profile code."
+        },
+        "name": {
+          "name": "Recipe Display Name",
+          "description": "Name displayed on cooker OLED screen (up to 7 characters)."
+        }
+      }
+    },
+    "cancel_cooking": {
+      "name": "Stop Cooking",
+      "description": "Stop current cooking program or keep-warm mode."
+    }
+  }
+}

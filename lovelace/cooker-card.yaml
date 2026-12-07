@@ -1,0 +1,72 @@
+# Шаблон Lovelace-карточки для chunmi_pre_cooker.eh1
+# Замените <device> на реальные entity_id из Home Assistant.
+# Суффиксы entity_id зависят от языка интерфейса: точные ID смотрите в
+# Settings > Devices & services > устройство > Entities.
+
+type: vertical-stack
+cards:
+  - type: markdown
+    content: |
+      ## Скороварка Xiaomi (Chunmi EH1)
+      Управление и состояние устройства.
+
+  - type: entities
+    title: Управление
+    show_header_toggle: false
+    entities:
+      - entity: select.<device>_cooking_mode
+        name: Режим приготовления
+      - entity: select.<device>_taste_preference
+        name: Вкус/текстура
+      - entity: number.<device>_holding_duration
+        name: Время под давлением, мин
+      - entity: button.<device>_start_cooking
+        name: Старт
+        icon: mdi:play-circle
+      - entity: button.<device>_stop_cooking
+        name: Стоп
+        icon: mdi:stop-circle
+      - entity: button.<device>_keep_warm
+        name: Подогрев
+        icon: mdi:heat-wave
+      - entity: button.<device>_open_lid_saute
+        name: Выпаривание без крышки
+        icon: mdi:pot-steam-outline
+
+  - type: glance
+    title: Состояние
+    columns: 3
+    show_name: true
+    show_state: true
+    entities:
+      - entity: sensor.<device>_status
+        name: Статус
+      - entity: sensor.<device>_cooking_phase
+        name: Фаза
+      - entity: sensor.<device>_remaining_time
+        name: Осталось
+      - entity: sensor.<device>_cooker_temperature
+        name: Температура
+      - entity: sensor.<device>_current_pressure
+        name: Давление
+      - entity: sensor.<device>_current_recipe
+        name: Рецепт
+
+  - type: entities
+    title: Безопасность
+    show_header_toggle: false
+    entities:
+      - entity: sensor.<device>_lid_status
+        name: Крышка
+      - entity: sensor.<device>_lid_lock_status
+        name: Замок ручки
+
+  # Опционально: условное предупреждение, если крышка/замок не готовы.
+  # Требует card-mod/conditional или отдельной автоматизации; оставлено как заметка.
+  # - type: conditional
+  #   conditions:
+  #     - entity: sensor.<device>_lid_lock_status
+  #       state: "unlocked"
+  #   card:
+  #     type: markdown
+  #     content: "⚠️ Замок ручки не заблокирован. Перед стартом под давлением закройте крышку и поверните ручку."

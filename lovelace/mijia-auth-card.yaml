@@ -1,0 +1,42 @@
+# Условная карточка авторизации Mijia.
+# Показывается только когда сессия Mijia не в состоянии "ok".
+# Если вы переименовывали сущности, замените entity_id на свои.
+
+type: conditional
+conditions:
+  - entity: sensor.mijia_auth_auth_status
+    state_not: "ok"
+card:
+  type: vertical-stack
+  cards:
+    - type: markdown
+      content: |
+        ## Авторизация Mijia
+        {% set s = states('sensor.mijia_auth_auth_status') %}
+        {% if s == 'qr_ready' %}
+        Отсканируйте QR-код ниже в приложении Mi Home.
+        {% elif s == 'expired' %}
+        Сессия истекла. Нажмите «Войти заново» и отсканируйте QR в Mi Home.
+        {% elif s == 'error' %}
+        Ошибка авторизации. Нажмите «Войти заново» ещё раз.
+        {% elif s == 'qr_pending' %}
+        Запрашиваю QR у Xiaomi…
+        {% else %}
+        Проверяю авторизацию Mijia…
+        {% endif %}
+
+    - type: picture-glance
+      title: QR для входа
+      entities:
+        - entity: sensor.mijia_auth_auth_status
+          name: Статус
+      camera_image: camera.mijia_auth_qr_code
+
+    - type: button
+      name: Войти заново
+      icon: mdi:qrcode-scan
+      tap_action:
+        action: perform-action
+        perform_action: button.press
+        target:
+          entity_id: button.mijia_auth_sign_in_again

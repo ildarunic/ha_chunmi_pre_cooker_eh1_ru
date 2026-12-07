@@ -1,0 +1,12 @@
+{
+  "domain": "mijia_auth",
+  "name": "Mijia Auth",
+  "codeowners": ["@ildarunic"],
+  "config_flow": true,
+  "documentation": "https://github.com/ildarunic/ha_chunmi_pre_cooker_eh1_ru#mijia-auth",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/ildarunic/ha_chunmi_pre_cooker_eh1_ru/issues",
+  "requirements": [],
+  "version": "1.0.0"
+}

@@ -1,0 +1,49 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Mijia Auth",
+        "description": "Cloud authorization for Xiaomi/Mijia devices. The auth file is shared with the Chunmi cooker integration.",
+        "data": {
+          "auth_path": "Auth file path",
+          "locale": "Locale (for example en_GB)",
+          "dashboard_path": "Dashboard path for the QR card (optional)"
+        }
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Mijia Auth is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Mijia Auth options",
+        "description": "Link added to the authorization notifications. Leave empty to disable the link.",
+        "data": {
+          "dashboard_path": "Dashboard path for the QR card"
+        }
+      }
+    }
+  },
+  "entity": {
+    "button": {
+      "relogin": {
+        "name": "Sign in again"
+      },
+      "refresh": {
+        "name": "Refresh token"
+      }
+    },
+    "camera": {
+      "qr": {
+        "name": "QR code"
+      }
+    },
+    "sensor": {
+      "auth_status": {
+        "name": "Auth status"
+      }
+    }
+  }
+}

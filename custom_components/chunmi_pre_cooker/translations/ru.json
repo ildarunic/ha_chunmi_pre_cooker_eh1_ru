@@ -1,0 +1,378 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Настройка умной скороварки Chunmi",
+        "description": "Автоматически попробовали получить токен и данные устройства из xiaomi_home. Нажмите «Отправить», чтобы добавить устройство.",
+        "data": {
+          "host": "IP-адрес устройства",
+          "token": "Token устройства (32 hex-символа)",
+          "did": "DID устройства",
+          "name": "Имя устройства",
+          "model": "Модель устройства"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Не удалось подключиться к скороварке. Проверьте IP-адрес и сеть.",
+      "unknown": "Произошла непредвиденная ошибка."
+    },
+    "abort": {
+      "already_configured": "Это устройство уже настроено."
+    }
+  },
+  "entity": {
+    "select": {
+      "cook_mode": {
+        "name": "Режим приготовления",
+        "state": {
+          "white_rice": "Белый рис",
+          "standard_rice": "Обычный рис",
+          "quick_rice": "Быстрый рис",
+          "multigrain_rice": "Рис с крупами",
+          "reheat_rice": "Разогрев риса",
+          "open_lid_saute": "⭐ Жарка/выпаривание без крышки",
+          "keep_warm": "Поддержание тепла",
+          "reheat": "Разогрев",
+          "braised_pork_belly": "Тушёная свиная грудинка",
+          "braised_ribs": "Тушёные рёбра",
+          "sweet_sour_ribs": "Рёбра в кисло-сладком соусе",
+          "steamed_ribs_black_bean": "Рёбра на пару с чёрными бобами",
+          "steamed_ribs_sticky_rice": "Рёбра на пару с клейким рисом",
+          "stewed_ribs_potatoes": "Тушёные рёбра с картофелем",
+          "braised_pork": "⭐ Тушение мяса под давлением (свинина)",
+          "waterless_baked_ribs": "Запечённые рёбра без воды",
+          "waterless_baked_chicken": "⭐ Овощи с курицей (запечь)",
+          "waterless_baked_beef_lamb": "Запечённые говядина/баранина без воды",
+          "braised_chicken_huangmen": "Тушёная курица Хуанмэнь",
+          "chicken_stew_mushrooms": "⭐ Овощи с курицей (быстро потушить)",
+          "steamed_chicken_mushrooms": "Курица на пару с грибами",
+          "braised_poultry": "⭐ Овощи с курицей (потушить/запечь)",
+          "braised_chicken_feet": "Тушёные куриные лапки",
+          "braised_chicken_chestnuts": "Курица, тушёная с каштанами",
+          "beer_duck": "Утка в пиве",
+          "salted_duck": "Солёная утка",
+          "soy_sauce_duck_legs": "Утиные ножки в соевом соусе",
+          "spicy_duck_necks": "Острые утиные шейки",
+          "braised_duck_feet_wings": "Тушёные утиные лапки и крылышки",
+          "chicken_feet_soup_beans": "Суп из куриных лапок с фасолью",
+          "beef_stew_potatoes": "Тушёная говядина с картофелем",
+          "beef_brisket_tomatoes": "Говяжья грудинка с томатами",
+          "braised_beef_stew": "Тушёная говядина",
+          "spiced_beef_shank": "Пряная говяжья голяшка",
+          "stewed_beef_tendon": "Тушёные говяжьи сухожилия",
+          "braised_beef_bones": "Тушёные говяжьи кости в соусе",
+          "braised_beef_mutton": "⭐ Тушение мяса под давлением (говядина)",
+          "boiled_lamb_chops": "Отварные бараньи рёбрышки",
+          "lamb_brisket_casserole": "Тушёная баранья грудинка с тофу-кожей",
+          "lamb_stew_radish": "Баранина, тушёная с редькой",
+          "braised_lamb_spine": "Тушёный бараний позвоночник",
+          "rock_sugar_pork_shank": "Свиная рулька в карамели",
+          "braised_pork_preserved_mustard": "Свинина с квашеной горчицей",
+          "pork_bones_sauerkraut": "Свиные кости с квашеной капустой",
+          "soy_braised_pork_bones": "Свиные кости в соевом соусе",
+          "steamed_pork_rice_flour": "Свинина на пару в рисовой муке",
+          "braised_pork_trotters": "Тушёные свиные ножки",
+          "trotters_stew_soybeans": "Свиные ножки, тушёные с соей",
+          "trotters_fermented_tofu": "Свиные ножки с ферментированным тофу",
+          "crystal_pork_skin_jelly": "Холодец из свиной кожи",
+          "beans_and_tendons": "Бобы и сухожилия",
+          "rich_soup": "⭐ Суп (мясной/овощной)",
+          "fish_maw_chicken_soup": "Куриный суп с рыбьим пузырём",
+          "hen_soup": "Суп из курицы",
+          "silkie_chicken_cordyceps": "Суп из курицы силки с кордицепсом",
+          "ginseng_chicken_soup": "Куриный суп с женьшенем",
+          "pork_stomach_chicken_soup": "Куриный суп со свиным желудком",
+          "pigeon_soup": "Суп из голубя",
+          "duck_soup_dried_bamboo": "Утиный суп с сушёными побегами бамбука",
+          "duck_soup_pickled_radish": "Утиный суп с квашеной редькой",
+          "duck_soup_solomonseal": "Утиный суп с купеной",
+          "mutton_soup_angelica": "Бараний суп с дунгуем",
+          "clear_oxtail_soup": "Прозрачный суп из бычьих хвостов",
+          "beef_brisket_radish_soup": "Суп из говяжьей грудинки с редькой",
+          "ribs_soup_sweet_corn": "Суп из рёбер со сладкой кукурузой",
+          "ribs_soup_kelp": "Суп из рёбер с ламинарией",
+          "ribs_soup_barley": "Суп из рёбер с ячменём",
+          "ribs_soup_scallop": "Суп из рёбер с сушёным гребешком",
+          "pork_bone_soup_sea_coconut": "Суп из свиных костей с морским кокосом",
+          "yan_du_xian_soup": "Весенний суп Янь Ду Сянь",
+          "bak_kut_teh": "Бак кут тех",
+          "borscht": "⭐ Борщ/щи",
+          "korean_gamjatang": "Корейский суп гамджатхан",
+          "pineapple_bitter_melon_soup": "Суп из ананаса и горькой дыни",
+          "claypot_rice": "Рис в глиняном горшке",
+          "shanghai_vegetable_rice": "Шанхайский рис с овощами",
+          "lamb_pilaf": "Плов с бараниной",
+          "beef_braised_rice": "Рис, тушёный с говядиной",
+          "cured_meat_sticky_rice": "Клейкий рис с вяленым мясом",
+          "red_bean_rice": "Рис с красной фасолью",
+          "congee_preserved_egg_pork": "Каша с консервированным яйцом и свининой",
+          "multigrain_congee": "Каша из круп",
+          "meiling_congee": "Каша Мэйлин с соевым молоком",
+          "ribs_congee_scallop": "Каша с рёбрами и сушёным гребешком",
+          "four_red_congee": "Питательная каша «Четыре красных»",
+          "peanut_black_rice_congee": "Каша из чёрного риса с арахисом",
+          "pumpkin_millet_congee": "Пшённая каша с тыквой",
+          "millet_congee": "Пшённая каша",
+          "eight_treasure_congee": "Каша «Восемь сокровищ»",
+          "salted_egg_pork_zongzi": "Цзунцзы с солёным желтком и свининой",
+          "purple_rice_date_zongzi": "Цзунцзы из фиолетового риса с финиками",
+          "snow_pear_white_fungus": "Груша со снежным грибом",
+          "papaya_white_fungus_soup": "Сладкий суп из папайи и снежного гриба",
+          "white_fungus_lotus_seed_soup": "Сладкий суп из снежного гриба и семян лотоса",
+          "peach_gum_snow_lotus_seeds": "Персиковая камедь и семена снежного лотоса",
+          "sweet_osmanthus_lotus_root": "Корень лотоса с османтусом",
+          "mung_bean_stuffed_lotus_root": "Корень лотоса, фаршированный машем",
+          "sweet_mung_bean_soup": "Сладкий суп из маша",
+          "mung_bean_soup": "Суп из маша",
+          "mung_bean_lotus_seed_soup": "Суп из маша и семян лотоса",
+          "tangerine_peel_red_bean_soup": "Суп из красной фасоли с мандариновой цедрой",
+          "red_bean_barley_drink": "Напиток из красной фасоли и ячменя",
+          "lemon_barley_water": "Лимонная ячменная вода",
+          "oatmeal_milk": "Овсянка на молоке",
+          "mango_black_rice_dessert": "Десерт из манго и чёрного риса",
+          "preserved_plum_kidney_beans": "Фасоль с маринованной сливой",
+          "steamed_sweet_potatoes": "⭐ Овощи на пару (брокколи/цветная капуста)",
+          "mashed_potatoes": "Картофельное пюре"
+        }
+      },
+      "taste": {
+        "name": "Вкус/текстура",
+        "state": {
+          "soft_fluffy": "Мягкий и рассыпчатый",
+          "tender": "Нежный",
+          "soft_glutinous": "Мягкий и клейкий",
+          "rich_fragrant": "Насыщенный ароматный",
+          "thick": "Густой",
+          "standard": "Стандартный",
+          "chewy": "Упругий",
+          "firm": "Плотный",
+          "compact": "Сбитый",
+          "clear": "Лёгкий/прозрачный",
+          "springy": "Пружинистый",
+          "tender_springy": "Нежно-упругий",
+          "fresh": "Свежий/лёгкий"
+        }
+      }
+    },
+    "number": {
+      "holding_duration": {
+        "name": "Время под давлением"
+      }
+    },
+    "button": {
+      "start_cooking": {
+        "name": "Начать приготовление"
+      },
+      "cancel_cooking": {
+        "name": "Остановить"
+      },
+      "open_lid_juice": {
+        "name": "Жарка/выпаривание без крышки"
+      },
+      "keep_warm": {
+        "name": "Подогрев"
+      }
+    },
+    "sensor": {
+      "status": {
+        "name": "Статус",
+        "state": {
+          "standby": "Ожидание",
+          "cooking": "Приготовление",
+          "keep_warm": "Подогрев",
+          "delayed": "Отложенный старт",
+          "paused": "Пауза",
+          "completed": "Завершено"
+        }
+      },
+      "phase": {
+        "name": "Фаза приготовления",
+        "state": {
+          "idle": "Простой",
+          "preheating": "Нагрев",
+          "waiting_lock": "Ожидание блокировки крышки",
+          "pressurizing": "Набор давления",
+          "holding_pressure": "Удержание давления",
+          "depressurizing": "Сброс давления",
+          "keep_warm": "Подогрев",
+          "completed": "Завершено",
+          "pressure_relief_open": "Давление сброшено, можно открыть",
+          "waiting_open": "Ожидание открытия",
+          "adding_ingredients": "Добавление ингредиентов",
+          "waiting_continue": "Ожидание продолжения"
+        }
+      },
+      "left_time": {
+        "name": "Оставшееся время"
+      },
+      "temperature": {
+        "name": "Температура"
+      },
+      "pressure": {
+        "name": "Давление"
+      },
+      "current_menu": {
+        "name": "Текущий рецепт",
+        "state": {
+          "idle": "Ожидание",
+          "custom": "Свой режим",
+          "white_rice": "Белый рис",
+          "standard_rice": "Обычный рис",
+          "quick_rice": "Быстрый рис",
+          "multigrain_rice": "Рис с крупами",
+          "reheat_rice": "Разогрев риса",
+          "open_lid_saute": "Жарка/выпаривание без крышки",
+          "keep_warm": "Поддержание тепла",
+          "reheat": "Разогрев",
+          "braised_pork_belly": "Тушёная свиная грудинка",
+          "braised_ribs": "Тушёные рёбра",
+          "sweet_sour_ribs": "Рёбра в кисло-сладком соусе",
+          "steamed_ribs_black_bean": "Рёбра на пару с чёрными бобами",
+          "steamed_ribs_sticky_rice": "Рёбра на пару с клейким рисом",
+          "stewed_ribs_potatoes": "Тушёные рёбра с картофелем",
+          "braised_pork": "Тушение мяса под давлением (свинина)",
+          "waterless_baked_ribs": "Запечённые рёбра без воды",
+          "waterless_baked_chicken": "Овощи с курицей (запечь)",
+          "waterless_baked_beef_lamb": "Запечённые говядина/баранина без воды",
+          "braised_chicken_huangmen": "Тушёная курица Хуанмэнь",
+          "chicken_stew_mushrooms": "Овощи с курицей (быстро потушить)",
+          "steamed_chicken_mushrooms": "Курица на пару с грибами",
+          "braised_poultry": "Овощи с курицей (потушить/запечь)",
+          "braised_chicken_feet": "Тушёные куриные лапки",
+          "braised_chicken_chestnuts": "Курица, тушёная с каштанами",
+          "beer_duck": "Утка в пиве",
+          "salted_duck": "Солёная утка",
+          "soy_sauce_duck_legs": "Утиные ножки в соевом соусе",
+          "spicy_duck_necks": "Острые утиные шейки",
+          "braised_duck_feet_wings": "Тушёные утиные лапки и крылышки",
+          "chicken_feet_soup_beans": "Суп из куриных лапок с фасолью",
+          "beef_stew_potatoes": "Тушёная говядина с картофелем",
+          "beef_brisket_tomatoes": "Говяжья грудинка с томатами",
+          "braised_beef_stew": "Тушёная говядина",
+          "spiced_beef_shank": "Пряная говяжья голяшка",
+          "stewed_beef_tendon": "Тушёные говяжьи сухожилия",
+          "braised_beef_bones": "Тушёные говяжьи кости в соусе",
+          "braised_beef_mutton": "Тушение мяса под давлением (говядина)",
+          "boiled_lamb_chops": "Отварные бараньи рёбрышки",
+          "lamb_brisket_casserole": "Тушёная баранья грудинка с тофу-кожей",
+          "lamb_stew_radish": "Баранина, тушёная с редькой",
+          "braised_lamb_spine": "Тушёный бараний позвоночник",
+          "rock_sugar_pork_shank": "Свиная рулька в карамели",
+          "braised_pork_preserved_mustard": "Свинина с квашеной горчицей",
+          "pork_bones_sauerkraut": "Свиные кости с квашеной капустой",
+          "soy_braised_pork_bones": "Свиные кости в соевом соусе",
+          "steamed_pork_rice_flour": "Свинина на пару в рисовой муке",
+          "braised_pork_trotters": "Тушёные свиные ножки",
+          "trotters_stew_soybeans": "Свиные ножки, тушёные с соей",
+          "trotters_fermented_tofu": "Свиные ножки с ферментированным тофу",
+          "crystal_pork_skin_jelly": "Холодец из свиной кожи",
+          "beans_and_tendons": "Бобы и сухожилия",
+          "rich_soup": "Суп (мясной/овощной)",
+          "fish_maw_chicken_soup": "Куриный суп с рыбьим пузырём",
+          "hen_soup": "Суп из курицы",
+          "silkie_chicken_cordyceps": "Суп из курицы силки с кордицепсом",
+          "ginseng_chicken_soup": "Куриный суп с женьшенем",
+          "pork_stomach_chicken_soup": "Куриный суп со свиным желудком",
+          "pigeon_soup": "Суп из голубя",
+          "duck_soup_dried_bamboo": "Утиный суп с сушёными побегами бамбука",
+          "duck_soup_pickled_radish": "Утиный суп с квашеной редькой",
+          "duck_soup_solomonseal": "Утиный суп с купеной",
+          "mutton_soup_angelica": "Бараний суп с дунгуем",
+          "clear_oxtail_soup": "Прозрачный суп из бычьих хвостов",
+          "beef_brisket_radish_soup": "Суп из говяжьей грудинки с редькой",
+          "ribs_soup_sweet_corn": "Суп из рёбер со сладкой кукурузой",
+          "ribs_soup_kelp": "Суп из рёбер с ламинарией",
+          "ribs_soup_barley": "Суп из рёбер с ячменём",
+          "ribs_soup_scallop": "Суп из рёбер с сушёным гребешком",
+          "pork_bone_soup_sea_coconut": "Суп из свиных костей с морским кокосом",
+          "yan_du_xian_soup": "Весенний суп Янь Ду Сянь",
+          "bak_kut_teh": "Бак кут тех",
+          "borscht": "Борщ/щи",
+          "korean_gamjatang": "Корейский суп гамджатхан",
+          "pineapple_bitter_melon_soup": "Суп из ананаса и горькой дыни",
+          "claypot_rice": "Рис в глиняном горшке",
+          "shanghai_vegetable_rice": "Шанхайский рис с овощами",
+          "lamb_pilaf": "Плов с бараниной",
+          "beef_braised_rice": "Рис, тушёный с говядиной",
+          "cured_meat_sticky_rice": "Клейкий рис с вяленым мясом",
+          "red_bean_rice": "Рис с красной фасолью",
+          "congee_preserved_egg_pork": "Каша с консервированным яйцом и свининой",
+          "multigrain_congee": "Каша из круп",
+          "meiling_congee": "Каша Мэйлин с соевым молоком",
+          "ribs_congee_scallop": "Каша с рёбрами и сушёным гребешком",
+          "four_red_congee": "Питательная каша «Четыре красных»",
+          "peanut_black_rice_congee": "Каша из чёрного риса с арахисом",
+          "pumpkin_millet_congee": "Пшённая каша с тыквой",
+          "millet_congee": "Пшённая каша",
+          "eight_treasure_congee": "Каша «Восемь сокровищ»",
+          "salted_egg_pork_zongzi": "Цзунцзы с солёным желтком и свининой",
+          "purple_rice_date_zongzi": "Цзунцзы из фиолетового риса с финиками",
+          "snow_pear_white_fungus": "Груша со снежным грибом",
+          "papaya_white_fungus_soup": "Сладкий суп из папайи и снежного гриба",
+          "white_fungus_lotus_seed_soup": "Сладкий суп из снежного гриба и семян лотоса",
+          "peach_gum_snow_lotus_seeds": "Персиковая камедь и семена снежного лотоса",
+          "sweet_osmanthus_lotus_root": "Корень лотоса с османтусом",
+          "mung_bean_stuffed_lotus_root": "Корень лотоса, фаршированный машем",
+          "sweet_mung_bean_soup": "Сладкий суп из маша",
+          "mung_bean_soup": "Суп из маша",
+          "mung_bean_lotus_seed_soup": "Суп из маша и семян лотоса",
+          "tangerine_peel_red_bean_soup": "Суп из красной фасоли с мандариновой цедрой",
+          "red_bean_barley_drink": "Напиток из красной фасоли и ячменя",
+          "lemon_barley_water": "Лимонная ячменная вода",
+          "oatmeal_milk": "Овсянка на молоке",
+          "mango_black_rice_dessert": "Десерт из манго и чёрного риса",
+          "preserved_plum_kidney_beans": "Фасоль с маринованной сливой",
+          "steamed_sweet_potatoes": "Овощи на пару (брокколи/цветная капуста)",
+          "mashed_potatoes": "Картофельное пюре"
+        }
+      },
+      "lid_status": {
+        "name": "Крышка",
+        "state": {
+          "closed": "Закрыта",
+          "opened": "Открыта"
+        }
+      },
+      "lock_status": {
+        "name": "Замок крышки",
+        "state": {
+          "locked": "Заблокирован",
+          "unlocked": "Разблокирован"
+        }
+      }
+    }
+  },
+  "services": {
+    "start_cooking": {
+      "name": "Начать приготовление",
+      "description": "Запускает программу приготовления на скороварке Chunmi.",
+      "fields": {
+        "mode": {
+          "name": "Режим приготовления",
+          "description": "Slug предустановленного режима или китайское название (например, white_rice, soup, 大米饭, 煲汤)."
+        },
+        "taste": {
+          "name": "Вкус/текстура",
+          "description": "Выбор вкуса (0 или soft_glutinous/软糯, 1 или standard/适中, 2 или chewy/嚼劲)."
+        },
+        "duration": {
+          "name": "Время под давлением (мин)",
+          "description": "Пользовательское время удержания давления в минутах."
+        },
+        "cook_code": {
+          "name": "Пользовательский код нагрева",
+          "description": "358-символьный hex-профиль нагрева Chunmi."
+        },
+        "name": {
+          "name": "Имя рецепта на дисплее",
+          "description": "Имя, отображаемое на OLED-экране скороварки (до 7 символов)."
+        }
+      }
+    },
+    "cancel_cooking": {
+      "name": "Остановить приготовление",
+      "description": "Останавливает текущую программу приготовления или режим подогрева."
+    }
+  }
+}

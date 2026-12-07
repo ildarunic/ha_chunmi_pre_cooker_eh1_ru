@@ -1,0 +1,49 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Mijia Auth",
+        "description": "Авторизация Xiaomi/Mijia для облачного управления устройствами. Auth-файл общий с интеграцией рисоварки Chunmi.",
+        "data": {
+          "auth_path": "Путь к auth-файлу",
+          "locale": "Локаль (например, en_GB)",
+          "dashboard_path": "Путь к дашборду с карточкой QR (необязательно)"
+        }
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Mijia Auth уже настроен."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Настройки Mijia Auth",
+        "description": "Ссылка, которая добавляется в уведомления об авторизации. Оставьте пустой, чтобы не добавлять ссылку.",
+        "data": {
+          "dashboard_path": "Путь к дашборду с карточкой QR"
+        }
+      }
+    }
+  },
+  "entity": {
+    "button": {
+      "relogin": {
+        "name": "Войти заново"
+      },
+      "refresh": {
+        "name": "Обновить токен"
+      }
+    },
+    "camera": {
+      "qr": {
+        "name": "QR-код"
+      }
+    },
+    "sensor": {
+      "auth_status": {
+        "name": "Статус авторизации"
+      }
+    }
+  }
+}

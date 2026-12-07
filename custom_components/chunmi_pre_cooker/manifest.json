@@ -1,0 +1,12 @@
+{
+  "domain": "chunmi_pre_cooker",
+  "name": "纯米智能电压力锅",
+  "codeowners": ["@ildarunic"],
+  "config_flow": true,
+  "documentation": "https://github.com/ildarunic/ha_chunmi_pre_cooker_eh1_ru",
+  "issue_tracker": "https://github.com/ildarunic/ha_chunmi_pre_cooker_eh1_ru/issues",
+  "integration_type": "device",
+  "iot_class": "local_polling",
+  "requirements": ["cryptography>=3.0"],
+  "version": "1.0.1"
+}
