@@ -37,80 +37,98 @@ views:
             name: Рецепт
             icon: mdi:silverware-fork-knife
 
-      - type: vertical-stack
+      # Две шкалы: подпись текущей зоны — в центре, число и мини-график
+      # за 2 часа — в tile-карточке под шкалой. Цвета — из темы HA.
+      - type: horizontal-stack
         cards:
-          # Две шкалы рядом. Сегменты подписаны зонами: HA показывает подпись
-          # текущей зоны вместо числа в центре. Числовое значение — строкой
-          # под шкалами. Цвета — темы HA.
-          - type: grid
-            columns: 2
-            square: false
+          - type: vertical-stack
             cards:
-              - type: gauge
+              - square: false
+                type: grid
+                columns: 1
+                cards:
+                  - type: gauge
+                    entity: sensor.kukhnia_risovarka_agava_cooker_temperature
+                    name:
+                      - type: entity
+                    unit: °C
+                    min: -10
+                    max: 120
+                    needle: true
+                    segments:
+                      - from: -10
+                        color: light-blue
+                        label: Дубак прям!
+                      - from: 10
+                        color: light-green
+                        label: Нормально
+                      - from: 42
+                        color: amber
+                        label: Опасно
+                      - from: 60
+                        color: orange
+                        label: Горячо
+                      - from: 80
+                        color: deep-orange
+                        label: Не подходи!
+                      - from: 100
+                        color: red
+                        label: Смертельно
+              - type: tile
                 entity: sensor.kukhnia_risovarka_agava_cooker_temperature
-                name: " "
-                unit: °C
-                min: -10
-                max: 120
-                needle: true
-                segments:
-                  - from: -10
-                    color: light-blue
-                    label: Пусть согреется
-                  - from: 10
-                    color: light-green
-                    label: Остыло
-                  - from: 42
-                    color: amber
-                    label: Опасно
-                  - from: 60
-                    color: orange
-                    label: Горячо
-                  - from: 80
-                    color: deep-orange
-                    label: Не подходи!
-                  - from: 100
-                    color: red
-                    label: Смертельно
-              - type: gauge
+                name: ''
+                show_entity_picture: false
+                hide_state: false
+                vertical: false
+                features:
+                  - type: trend-graph
+                    hours_to_show: 2
+                    detail: true
+                features_position: inline
+          - type: vertical-stack
+            cards:
+              - square: false
+                type: grid
+                columns: 1
+                cards:
+                  - type: gauge
+                    entity: sensor.kukhnia_risovarka_agava_current_pressure
+                    name:
+                      type: entity
+                    unit: кПа
+                    max: 80
+                    needle: true
+                    segments:
+                      - from: -20
+                        color: blue
+                        label: Вакуум
+                      - from: -5
+                        color: green
+                        label: Нет давления
+                      - from: 5
+                        color: yellow
+                        label: Набор
+                      - from: 40
+                        color: amber
+                        label: Рабочее
+                      - from: 60
+                        color: orange
+                        label: Высокое
+                      - from: 70
+                        color: red
+                        label: Предел
+                    min: -10
+              - type: tile
                 entity: sensor.kukhnia_risovarka_agava_current_pressure
-                name: " "
-                unit: кПа
-                min: 0
-                max: 80
-                needle: true
-                segments:
-                  - from: 0
-                    color: light-blue
-                    label: нет давления
-                  - from: 10
-                    color: light-green
-                    label: набор
-                  - from: 40
-                    color: amber
-                    label: рабочее
-                  - from: 60
-                    color: orange
-                    label: высокое
-                  - from: 70
-                    color: red
-                    label: предел
-
-          # Числовые значения под шкалами (вместо подписи «Температура»/«Давление»).
-          - type: markdown
-            content: |
-              {% set t_raw = states('sensor.kukhnia_risovarka_agava_cooker_temperature') %}
-              {% set p_raw = states('sensor.kukhnia_risovarka_agava_current_pressure') %}
-              {% set t = t_raw | float(0) %}
-              {% set p = p_raw | float(0) %}
-              {% set t_txt = '—' if t_raw in ['unknown', 'unavailable'] else ('%.1f' | format(t) | replace('.', ',')) %}
-              {% set p_txt = '—' if p_raw in ['unknown', 'unavailable'] else ('%.2f' | format(p) | replace('.', ',')) %}
-              <table role="presentation" width="100%">
-              <tr>
-              <td align="center" width="50%">🌡️ <b>{{ t_txt }} °C</b></td>
-              <td align="center" width="50%">💨 <b>{{ p_txt }} кПа</b></td>
-              </tr>
-              </table>
+                name: ''
+                show_entity_picture: false
+                hide_state: false
+                vertical: false
+                features:
+                  - type: trend-graph
+                    hours_to_show: 2
+                    detail: true
+                features_position: inline
 
       # Дорожная карта приготовления в стиле Mi Home: пять этапов, текущий
       # подсвечен. Только markdown + Jinja, без custom-карточек и ресурсов.
