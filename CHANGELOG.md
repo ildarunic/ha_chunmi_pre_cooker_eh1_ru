@@ -2,13 +2,14 @@
 
 ## Unreleased
 
-- Add temperature and pressure gauges with colored zones, needles and a live
-  zone caption (built-in `gauge` + `markdown`, no frontend resources).
+- Add temperature and pressure gauges with colored zones, needles and the
+  current zone label in the gauge centre; the numeric value is shown under the
+  gauges (built-in `gauge` + `markdown`, no frontend resources).
 - Show the remaining time against the mode estimate and the planned pressure
   hold under the corresponding roadmap stage.
 - Add a five-stage cook progress card (heat → pressurise → hold → release →
   done) with the current stage highlighted, plus hints and pressure/lock
-  warnings.
+  warnings. The last stage becomes «Готово, подогрев» while keep-warm is on.
 - Make the status lock disable controls instead of hiding them: `select`,
   `number`, start, keep-warm and sauté become `unavailable` while cooking, so
   Home Assistant greys them out in every card; stop stays active.

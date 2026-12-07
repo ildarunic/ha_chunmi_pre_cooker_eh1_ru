@@ -37,62 +37,80 @@ views:
             name: Рецепт
             icon: mdi:silverware-fork-knife
 
-      # Две шкалы рядом. Важно: у сегментов НЕ задан label — иначе HA рисует
-      # подпись сегмента вместо числового значения. Цвета — темы HA.
-      - type: grid
-        columns: 2
-        square: false
+      - type: vertical-stack
         cards:
-          - type: gauge
-            entity: sensor.kukhnia_risovarka_agava_cooker_temperature
-            name: Температура
-            unit: °C
-            min: -10
-            max: 120
-            needle: true
-            segments:
-              - from: -10
-                color: light-blue
-              - from: 10
-                color: light-green
-              - from: 42
-                color: amber
-              - from: 60
-                color: orange
-              - from: 80
-                color: deep-orange
-              - from: 100
-                color: red
-          - type: gauge
-            entity: sensor.kukhnia_risovarka_agava_current_pressure
-            name: Давление
-            unit: кПа
-            min: 0
-            max: 80
-            needle: true
-            segments:
-              - from: 0
-                color: light-blue
-              - from: 10
-                color: light-green
-              - from: 40
-                color: amber
-              - from: 60
-                color: orange
-              - from: 70
-                color: red
+          # Две шкалы рядом. Сегменты подписаны зонами: HA показывает подпись
+          # текущей зоны вместо числа в центре. Числовое значение — строкой
+          # под шкалами. Цвета — темы HA.
+          - type: grid
+            columns: 2
+            square: false
+            cards:
+              - type: gauge
+                entity: sensor.kukhnia_risovarka_agava_cooker_temperature
+                name: " "
+                unit: °C
+                min: -10
+                max: 120
+                needle: true
+                segments:
+                  - from: -10
+                    color: light-blue
+                    label: Пусть согреется
+                  - from: 10
+                    color: light-green
+                    label: Остыло
+                  - from: 42
+                    color: amber
+                    label: Опасно
+                  - from: 60
+                    color: orange
+                    label: Горячо
+                  - from: 80
+                    color: deep-orange
+                    label: Не подходи!
+                  - from: 100
+                    color: red
+                    label: Смертельно
+              - type: gauge
+                entity: sensor.kukhnia_risovarka_agava_current_pressure
+                name: " "
+                unit: кПа
+                min: 0
+                max: 80
+                needle: true
+                segments:
+                  - from: 0
+                    color: light-blue
+                    label: нет давления
+                  - from: 10
+                    color: light-green
+                    label: набор
+                  - from: 40
+                    color: amber
+                    label: рабочее
+                  - from: 60
+                    color: orange
+                    label: высокое
+                  - from: 70
+                    color: red
+                    label: предел
 
-      # Подписи текущих зон. Встроенная gauge-карточка показывает либо число,
-      # либо label сегмента — поэтому число остаётся в шкале, а зона тут.
-      - type: markdown
-        content: |
-          {% set t_raw = states('sensor.kukhnia_risovarka_agava_cooker_temperature') %}
-          {% set p_raw = states('sensor.kukhnia_risovarka_agava_current_pressure') %}
-          {% set t = t_raw | float(0) %}
-          {% set p = p_raw | int(0) %}
-          {% set t_zone = '—' if t_raw in ['unknown', 'unavailable'] else ('Пусть согреется' if t < 10 else ('Остыло' if t < 42 else ('Опасно' if t < 60 else ('Горячо' if t < 80 else ('Не подходи!' if t < 100 else 'Смертельно'))))) %}
-          {% set p_zone = '—' if p_raw in ['unknown', 'unavailable'] else ('нет давления' if p < 10 else ('набор' if p < 40 else ('рабочее' if p < 60 else ('высокое' if p < 70 else 'предел')))) %}
-          🌡️ **Температура:** {{ t_zone }} · 💨 **Давление:** {{ p_zone }}
+          # Числовые значения под шкалами (вместо подписи «Температура»/«Давление»).
+          - type: markdown
+            content: |
+              {% set t_raw = states('sensor.kukhnia_risovarka_agava_cooker_temperature') %}
+              {% set p_raw = states('sensor.kukhnia_risovarka_agava_current_pressure') %}
+              {% set t = t_raw | float(0) %}
+              {% set p = p_raw | float(0) %}
+              {% set t_txt = '—' if t_raw in ['unknown', 'unavailable'] else ('%.1f' | format(t) | replace('.', ',')) %}
+              {% set p_txt = '—' if p_raw in ['unknown', 'unavailable'] else ('%.2f' | format(p) | replace('.', ',')) %}
+              <table role="presentation" width="100%">
+              <tr>
+              <td align="center" width="50%">🌡️ <b>{{ t_txt }} °C</b></td>
+              <td align="center" width="50%">💨 <b>{{ p_txt }} кПа</b></td>
+              </tr>
+              </table>
 
       # Дорожная карта приготовления в стиле Mi Home: пять этапов, текущий
       # подсвечен. Только markdown + Jinja, без custom-карточек и ресурсов.
@@ -133,12 +151,13 @@ views:
             'pressure_relief_open': 6,
             'waiting_open': 6,
             'completed': 6,
-            'keep_warm': 6
+            'keep_warm': 5
           } %}
           {% set lvl = levels.get(ph, 0) %}
           {% if st in ['unknown', 'unavailable'] %}{% set lvl = 0 %}{% endif %}
+          {% set is_warm = st == 'keep_warm' or ph == 'keep_warm' %}
           {% set hold_note = ('план ~' ~ hold ~ ' мин') if hold > 0 and lvl in [1, 2, 3, 4] else '' %}
-          {% set steps = [('Разогрев', 1, ''), ('Набор давления', 2, ''), ('Под давлением', 3, hold_note), ('Сброс давления', 4, ''), ('Готово', 5, '')] %}
+          {% set steps = [('Разогрев', 1, ''), ('Набор давления', 2, ''), ('Под давлением', 3, hold_note), ('Сброс давления', 4, ''), (('Готово, подогрев' if is_warm else 'Готово'), 5, '')] %}
 
           ## Ход приготовления
           {% if st in ['unknown', 'unavailable'] %}
@@ -174,7 +193,7 @@ views:
           {% elif ph in ['pressure_relief_open', 'waiting_open'] %}
           ✅ Давление сброшено — крышку можно открывать.
           {% elif st == 'keep_warm' or ph == 'keep_warm' %}
-          ♨️ Готово, включён подогрев.
+          ♨️ Идёт подогрев. Крышку можно открывать.
           {% elif lvl >= 5 %}
           ✅ Цикл завершён. Крышку можно открывать.
           {% else %}
