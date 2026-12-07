@@ -32,32 +32,103 @@ views:
             name: Рецепт
             icon: mdi:silverware-fork-knife
 
+      # Защита от дурака: настройки и запуск доступны только вне активного цикла.
+      # В standby/completed/keep_warm карточка управления видна.
+      - type: conditional
+        conditions:
+          - condition: state
+            entity: sensor.kukhnia_risovarka_agava_status
+            state:
+              - standby
+              - completed
+              - keep_warm
+        card:
+          type: entities
+          title: Управление
+          show_header_toggle: false
+          entities:
+            - entity: select.kukhnia_risovarka_agava_cooking_mode
+              name: Режим приготовления
+              icon: mdi:chef-hat
+            - entity: select.kukhnia_risovarka_agava_taste_preference
+              name: Вкус / текстура
+              icon: mdi:food-apple-outline
+            - entity: number.kukhnia_risovarka_agava_holding_duration
+              name: Время под давлением
+              icon: mdi:timer-cog-outline
+            - type: divider
+            - entity: button.kukhnia_risovarka_agava_start_cooking
+              name: Начать приготовление
+              icon: mdi:play-circle
+            - entity: button.kukhnia_risovarka_agava_keep_warm
+              name: Подогрев
+              icon: mdi:heat-wave
+            - entity: button.kukhnia_risovarka_agava_open_lid_saute
+              name: Жарка/выпаривание без крышки
+              icon: mdi:pot-steam-outline
+
+      # Активный цикл: настройки и кнопки запуска скрыты. Остаётся только стоп.
+      - type: conditional
+        conditions:
+          - condition: state
+            entity: sensor.kukhnia_risovarka_agava_status
+            state:
+              - cooking
+              - paused
+              - delayed
+        card:
+          type: markdown
+          content: |
+            ## 🔒 Настройки заблокированы
+            {% set st = states('sensor.kukhnia_risovarka_agava_status') %}
+            {% set st_ru = {
+              'cooking': 'Готовится',
+              'paused': 'Пауза',
+              'delayed': 'Отложенный старт'
+            }.get(st, st) %}
+            {% set ph = states('sensor.kukhnia_risovarka_agava_cooking_phase') %}
+            {% set ph_ru = {
+              'idle': 'ожидание',
+              'preheating': 'разогрев',
+              'waiting_lock': 'ожидание блокировки',
+              'pressurizing': 'набор давления',
+              'holding_pressure': 'под давлением',
+              'depressurizing': 'сброс давления',
+              'keep_warm': 'подогрев',
+              'completed': 'готово',
+              'pressure_relief_open': 'сброс давления',
+              'waiting_open': 'можно открыть',
+              'adding_ingredients': 'добавление продуктов',
+              'waiting_continue': 'ожидание продолжения'
+            }.get(ph, ph) %}
+            Сейчас: **{{ st_ru }}** · фаза: **{{ ph_ru }}** · осталось: **{{ (states('sensor.kukhnia_risovarka_agava_remaining_time') | int(0) / 60) | round(0) | int }} мин**.
+
+            Пока идёт активный цикл, менять режим, вкус/текстуру и время под давлением нельзя. Кнопки «Начать приготовление», «Подогрев» и «Жарка/выпаривание» тоже скрыты.
+
+            Чтобы изменить программу, нажмите **«Остановить»** ниже и дождитесь статуса «Ожидание».
+
+      # Нет связи: тоже не показываем настройки, чтобы не отправить команду вслепую.
+      - type: conditional
+        conditions:
+          - condition: state
+            entity: sensor.kukhnia_risovarka_agava_status
+            state:
+              - unknown
+              - unavailable
+        card:
+          type: markdown
+          content: |
+            ## ⚠️ Скороварка недоступна
+            Home Assistant не получает статус устройства, поэтому настройки и запуск скрыты. Проверьте питание и Wi-Fi скороварки.
+
+      # Стоп доступен всегда, в любом состоянии.
       - type: entities
-        title: Управление
+        title: Остановка
         show_header_toggle: false
         entities:
-          - entity: select.kukhnia_risovarka_agava_cooking_mode
-            name: Режим приготовления
-            icon: mdi:chef-hat
-          - entity: select.kukhnia_risovarka_agava_taste_preference
-            name: Вкус / текстура
-            icon: mdi:food-apple-outline
-          - entity: number.kukhnia_risovarka_agava_holding_duration
-            name: Время под давлением
-            icon: mdi:timer-cog-outline
-          - type: divider
-          - entity: button.kukhnia_risovarka_agava_start_cooking
-            name: Начать приготовление
-            icon: mdi:play-circle
           - entity: button.kukhnia_risovarka_agava_stop_cooking
-            name: Остановить
+            name: Остановить приготовление
             icon: mdi:stop-circle
-          - entity: button.kukhnia_risovarka_agava_keep_warm
-            name: Подогрев
-            icon: mdi:heat-wave
-          - entity: button.kukhnia_risovarka_agava_open_lid_saute
-            name: Жарка/выпаривание без крышки
-            icon: mdi:pot-steam-outline
 
       # Условная карточка авторизации Mijia: показывается, когда сессия не ok.
       - type: conditional

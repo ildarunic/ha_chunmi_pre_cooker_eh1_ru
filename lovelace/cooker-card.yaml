@@ -10,28 +10,98 @@ cards:
       ## Скороварка Xiaomi (Chunmi EH1)
       Управление и состояние устройства.
 
+  # Настройки и запуск — только когда устройство не готовит.
+  - type: conditional
+    conditions:
+      - condition: state
+        entity: sensor.<device>_status
+        state:
+          - standby
+          - completed
+          - keep_warm
+    card:
+      type: entities
+      title: Управление
+      show_header_toggle: false
+      entities:
+        - entity: select.<device>_cooking_mode
+          name: Режим приготовления
+        - entity: select.<device>_taste_preference
+          name: Вкус/текстура
+        - entity: number.<device>_holding_duration
+          name: Время под давлением, мин
+        - type: divider
+        - entity: button.<device>_start_cooking
+          name: Старт
+          icon: mdi:play-circle
+        - entity: button.<device>_keep_warm
+          name: Подогрев
+          icon: mdi:heat-wave
+        - entity: button.<device>_open_lid_saute
+          name: Выпаривание без крышки
+          icon: mdi:pot-steam-outline
+
+  # Активный цикл — блокировка настроек, остаётся только стоп.
+  - type: conditional
+    conditions:
+      - condition: state
+        entity: sensor.<device>_status
+        state:
+          - cooking
+          - paused
+          - delayed
+    card:
+      type: markdown
+      content: |
+        ## 🔒 Настройки заблокированы
+        {% set st = states('sensor.<device>_status') %}
+        {% set st_ru = {
+          'cooking': 'Готовится',
+          'paused': 'Пауза',
+          'delayed': 'Отложенный старт'
+        }.get(st, st) %}
+        {% set ph = states('sensor.<device>_cooking_phase') %}
+        {% set ph_ru = {
+          'idle': 'ожидание',
+          'preheating': 'разогрев',
+          'waiting_lock': 'ожидание блокировки',
+          'pressurizing': 'набор давления',
+          'holding_pressure': 'под давлением',
+          'depressurizing': 'сброс давления',
+          'keep_warm': 'подогрев',
+          'completed': 'готово',
+          'pressure_relief_open': 'сброс давления',
+          'waiting_open': 'можно открыть',
+          'adding_ingredients': 'добавление продуктов',
+          'waiting_continue': 'ожидание продолжения'
+        }.get(ph, ph) %}
+        Сейчас: **{{ st_ru }}** · фаза: **{{ ph_ru }}** · осталось: **{{ (states('sensor.<device>_remaining_time') | int(0) / 60) | round(0) | int }} мин**.
+
+        Пока идёт активный цикл, менять режим, вкус/текстуру и время под давлением нельзя. Кнопки «Старт», «Подогрев» и «Выпаривание» тоже скрыты.
+
+        Чтобы изменить программу, нажмите **«Стоп»** ниже и дождитесь статуса «Ожидание».
+
+  - type: conditional
+    conditions:
+      - condition: state
+        entity: sensor.<device>_status
+        state:
+          - unknown
+          - unavailable
+    card:
+      type: markdown
+      content: |
+        ## ⚠️ Скороварка недоступна
+        Home Assistant не получает статус устройства, поэтому настройки и запуск скрыты. Проверьте питание и Wi-Fi.
+
+  # Стоп доступен всегда.
   - type: entities
-    title: Управление
+    title: Остановка
     show_header_toggle: false
     entities:
-      - entity: select.<device>_cooking_mode
-        name: Режим приготовления
-      - entity: select.<device>_taste_preference
-        name: Вкус/текстура
-      - entity: number.<device>_holding_duration
-        name: Время под давлением, мин
-      - entity: button.<device>_start_cooking
-        name: Старт
-        icon: mdi:play-circle
       - entity: button.<device>_stop_cooking
-        name: Стоп
+        name: Остановить приготовление
         icon: mdi:stop-circle
-      - entity: button.<device>_keep_warm
-        name: Подогрев
-        icon: mdi:heat-wave
-      - entity: button.<device>_open_lid_saute
-        name: Выпаривание без крышки
-        icon: mdi:pot-steam-outline
 
   - type: glance
     title: Состояние
