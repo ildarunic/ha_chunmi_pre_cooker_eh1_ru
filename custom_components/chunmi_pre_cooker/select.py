@@ -8,6 +8,7 @@ from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
 from .const import ALL_RECIPE_SLUGS, DOMAIN, PRESET_COOK_MODES
 from .coordinator import ChunmiCoordinator
+from .entity import ChunmiLockableEntity
 
 
 async def async_setup_entry(
@@ -23,7 +24,7 @@ async def async_setup_entry(
     ])
 
 
-class ChunmiCookerBaseSelect(CoordinatorEntity[ChunmiCoordinator], SelectEntity):
+class ChunmiCookerBaseSelect(ChunmiLockableEntity, CoordinatorEntity[ChunmiCoordinator], SelectEntity):
     """Base select entity for Chunmi cooker."""
 
     _attr_has_entity_name = True

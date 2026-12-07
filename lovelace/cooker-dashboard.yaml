@@ -37,42 +37,100 @@ views:
             name: Рецепт
             icon: mdi:silverware-fork-knife
 
-      # Защита от дурака: настройки и запуск доступны только вне активного цикла.
-      # В standby/completed/keep_warm карточка управления видна.
-      - type: conditional
-        conditions:
-          - condition: state
-            entity: sensor.kukhnia_risovarka_agava_status
-            state:
-              - standby
-              - completed
-              - keep_warm
-        card:
-          type: entities
-          title: Управление
-          show_header_toggle: false
-          entities:
-            - entity: select.kukhnia_risovarka_agava_cooking_mode
-              name: Режим приготовления
-              icon: mdi:chef-hat
-            - entity: select.kukhnia_risovarka_agava_taste_preference
-              name: Вкус / текстура
-              icon: mdi:food-apple-outline
-            - entity: number.kukhnia_risovarka_agava_holding_duration
-              name: Время под давлением
-              icon: mdi:timer-cog-outline
-            - type: divider
-            - entity: button.kukhnia_risovarka_agava_start_cooking
-              name: Начать приготовление
-              icon: mdi:play-circle
-            - entity: button.kukhnia_risovarka_agava_keep_warm
-              name: Подогрев
-              icon: mdi:heat-wave
-            - entity: button.kukhnia_risovarka_agava_open_lid_saute
-              name: Жарка/выпаривание без крышки
-              icon: mdi:pot-steam-outline
+      # Дорожная карта приготовления в стиле Mi Home: пять этапов, текущий
+      # подсвечен. Только markdown + Jinja, без custom-карточек и ресурсов.
+      - type: markdown
+        content: |
+          {% set ph = states('sensor.kukhnia_risovarka_agava_cooking_phase') %}
+          {% set st = states('sensor.kukhnia_risovarka_agava_status') %}
+          {% set secs = state_attr('sensor.kukhnia_risovarka_agava_remaining_time', 'total_remaining_seconds') | int(0) %}
+          {% set mins = (secs / 60) | round(0) | int %}
+          {% set kpa = states('sensor.kukhnia_risovarka_agava_current_pressure') | int(0) %}
+          {% set hold_raw = state_attr('sensor.kukhnia_risovarka_agava_remaining_time', 'selected_holding_duration') %}
+          {% set hold = (hold_raw | string | replace(' 分钟', '') | int(0)) if hold_raw else (states('number.kukhnia_risovarka_agava_holding_duration') | int(0)) %}
+          {% set lock = states('sensor.kukhnia_risovarka_agava_lid_lock_status') %}
+          {% set ph_ru = {
+            'idle': 'ожидание',
+            'preheating': 'разогрев',
+            'waiting_lock': 'ожидание блокировки крышки',
+            'pressurizing': 'набор давления',
+            'holding_pressure': 'удержание давления',
+            'depressurizing': 'сброс давления',
+            'keep_warm': 'подогрев',
+            'completed': 'завершено',
+            'pressure_relief_open': 'давление сброшено',
+            'waiting_open': 'можно открывать',
+            'adding_ingredients': 'добавление продуктов',
+            'waiting_continue': 'ожидание продолжения'
+          }.get(ph, ph) %}
+          {% set levels = {
+            'idle': 0,
+            'waiting_lock': 0,
+            'preheating': 1,
+            'pressurizing': 2,
+            'holding_pressure': 3,
+            'adding_ingredients': 3,
+            'waiting_continue': 3,
+            'depressurizing': 4,
+            'pressure_relief_open': 6,
+            'waiting_open': 6,
+            'completed': 6,
+            'keep_warm': 6
+          } %}
+          {% set lvl = levels.get(ph, 0) %}
+          {% if st in ['unknown', 'unavailable'] %}{% set lvl = 0 %}{% endif %}
+          {% set steps = [('Разогрев', 1), ('Набор давления', 2), ('Под давлением', 3), ('Сброс давления', 4), ('Готово', 5)] %}
 
-      # Активный цикл: настройки и кнопки запуска скрыты. Остаётся только стоп.
+          ## Ход приготовления
+          {% if st in ['unknown', 'unavailable'] %}
+          **Нет данных от скороварки.** Проверьте питание и Wi-Fi — этапы появятся, когда Home Assistant получит статус.
+          {% elif st == 'standby' and lvl == 0 %}
+          **Приготовление не запущено.** Выберите режим и нажмите «Начать приготовление» — здесь будет виден текущий этап.
+          {% else %}
+          **Сейчас:** {{ ph_ru }}{% if st == 'paused' %} · ⏸ пауза{% elif st == 'delayed' %} · ⏰ отложенный старт{% endif %}{% if secs > 0 and lvl in [1, 2, 3, 4] %} · осталось {% if mins >= 1 %}~{{ mins }} мин{% else %}<1 мин{% endif %}{% endif %}
+          {% endif %}
+
+          <table role="presentation" width="100%">
+          <tr>{% for name, n in steps %}<td align="center" valign="top" width="20%">{% if lvl > n %}<font color="#4caf50">──●──</font>{% elif lvl == n %}<font color="#ff9800">──◉──</font>{% else %}<font color="#9e9e9e">──○──</font>{% endif %}<br>{% if lvl == n %}<font color="#ff9800"><b>{{ name }}</b></font>{% elif lvl > n %}<font color="#4caf50">{{ name }}</font>{% else %}<font color="#9e9e9e">{{ name }}</font>{% endif %}</td>{% endfor %}</tr>
+          </table>
+
+          {% if st in ['unknown', 'unavailable'] %}
+          {% elif st == 'standby' and lvl == 0 %}
+          {% elif st == 'paused' %}
+          ⏸ **Пауза.** Нагрев и таймер остановлены. Продолжить можно с панели скороварки.
+          {% elif st == 'delayed' %}
+          ⏰ **Отложенный старт.** Скороварка ждёт заданного времени.
+          {% elif ph == 'waiting_lock' %}
+          🔒 **Закройте и заблокируйте крышку** — прогрев начнётся автоматически.
+          {% elif ph == 'preheating' %}
+          🔥 Идёт разогрев. Дальше — набор давления.
+          {% elif ph == 'pressurizing' %}
+          📈 Набор давления. Дальше — удержание под давлением{% if hold > 0 %} ~{{ hold }} мин{% endif %}.
+          {% elif ph in ['adding_ingredients', 'waiting_continue'] %}
+          🥕 **Нужно добавить продукты** и продолжить программу с панели скороварки.
+          {% elif ph == 'holding_pressure' %}
+          ⏳ Удержание под давлением{% if secs > 0 %} (ещё {% if mins >= 1 %}~{{ mins }} мин{% else %}<1 мин{% endif %}){% endif %}. Дальше — сброс давления.
+          {% elif ph == 'depressurizing' %}
+          💨 **Сброс давления.** Крышку пока не открывайте.
+          {% elif ph in ['pressure_relief_open', 'waiting_open'] %}
+          ✅ Давление сброшено — крышку можно открывать.
+          {% elif st == 'keep_warm' or ph == 'keep_warm' %}
+          ♨️ Готово, включён подогрев.
+          {% elif lvl >= 5 %}
+          ✅ Цикл завершён. Крышку можно открывать.
+          {% else %}
+          Данные обновляются…
+          {% endif %}
+          {% if kpa > 3 and lvl >= 4 %}
+          ⚠️ В камере ещё {{ kpa }} кПа — открывать рано.
+          {% endif %}
+          {% if lock != 'locked' and lvl in [1, 2, 3] %}
+          ⚠️ Замок ручки не заблокирован — под давлением это опасно.
+          {% endif %}
+
+      # Активный цикл: элементы управления остаются на экране, но интеграция
+      # помечает их как unavailable, поэтому HA рисует их серыми и не даёт
+      # изменить. Так видно текущие настройки и понятно, что они заперты.
       - type: conditional
         conditions:
           - condition: state
@@ -106,13 +164,14 @@ views:
               'adding_ingredients': 'добавление продуктов',
               'waiting_continue': 'ожидание продолжения'
             }.get(ph, ph) %}
-            Сейчас: **{{ st_ru }}** · фаза: **{{ ph_ru }}** · осталось: **{{ (states('sensor.kukhnia_risovarka_agava_remaining_time') | int(0) / 60) | round(0) | int }} мин**.
+            {% set left = state_attr('sensor.kukhnia_risovarka_agava_remaining_time', 'total_remaining_seconds') | int(0) %}
+            Сейчас: **{{ st_ru }}** · фаза: **{{ ph_ru }}**{% if left > 0 %} · осталось: **{% if left >= 60 %}~{{ (left / 60) | round(0) | int }} мин{% else %}<1 мин{% endif %}**{% endif %}.
 
-            Пока идёт активный цикл, менять режим, вкус/текстуру и время под давлением нельзя. Кнопки «Начать приготовление», «Подогрев» и «Жарка/выпаривание» тоже скрыты.
+            Пока идёт активный цикл, режим, вкус/текстура и время под давлением недоступны — они показаны серыми ниже. Кнопки «Начать приготовление», «Подогрев» и «Жарка/выпаривание» тоже недоступны.
 
             Чтобы изменить программу, нажмите **«Остановить»** ниже и дождитесь статуса «Ожидание».
 
-      # Нет связи: тоже не показываем настройки, чтобы не отправить команду вслепую.
+      # Нет связи: элементы тоже станут unavailable, но добавим объяснение.
       - type: conditional
         conditions:
           - condition: state
@@ -124,7 +183,33 @@ views:
           type: markdown
           content: |
             ## ⚠️ Скороварка недоступна
-            Home Assistant не получает статус устройства, поэтому настройки и запуск скрыты. Проверьте питание и Wi-Fi скороварки.
+            Home Assistant не получает статус устройства, поэтому элементы управления ниже недоступны. Проверьте питание и Wi-Fi скороварки.
+
+      # Управление видно всегда. Вне активного цикла элементы активны, во время
+      # готовки — серые и недоступные.
+      - type: entities
+        title: Управление
+        show_header_toggle: false
+        entities:
+          - entity: select.kukhnia_risovarka_agava_cooking_mode
+            name: Режим приготовления
+            icon: mdi:chef-hat
+          - entity: select.kukhnia_risovarka_agava_taste_preference
+            name: Вкус / текстура
+            icon: mdi:food-apple-outline
+          - entity: number.kukhnia_risovarka_agava_holding_duration
+            name: Время под давлением
+            icon: mdi:timer-cog-outline
+          - type: divider
+          - entity: button.kukhnia_risovarka_agava_start_cooking
+            name: Начать приготовление
+            icon: mdi:play-circle
+          - entity: button.kukhnia_risovarka_agava_keep_warm
+            name: Подогрев
+            icon: mdi:heat-wave
+          - entity: button.kukhnia_risovarka_agava_open_lid_saute
+            name: Жарка/выпаривание без крышки
+            icon: mdi:pot-steam-outline
 
       # Стоп доступен всегда, в любом состоянии.
       - type: entities
@@ -177,7 +262,8 @@ views:
 
       - type: markdown
         content: |
-          {% set m = states('select.kukhnia_risovarka_agava_cooking_mode') %}
+          {% set live = states('sensor.kukhnia_risovarka_agava_current_recipe') %}
+          {% set m = live if live not in ['idle', 'unknown', 'unavailable', 'custom'] else (state_attr('sensor.kukhnia_risovarka_agava_current_recipe', 'selected_mode_slug') or states('select.kukhnia_risovarka_agava_cooking_mode')) %}
           {% if m == 'borscht' %}
           **Борщ / щи**
 

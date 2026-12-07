@@ -52,6 +52,15 @@ class ChunmiCoordinator(DataUpdateCoordinator[Dict[str, Any]]):
         return resolve_mode_slug(self.selected_mode)
 
     @property
+    def controls_locked(self) -> bool:
+        """Return True while an active program blocks changing settings.
+
+        Status codes: 2 = cooking, 4 = delayed start, 5 = paused. Keep-warm and
+        standby stay editable.
+        """
+        return (self.data or {}).get("status") in (2, 4, 5)
+
+    @property
     def current_mode_taste_slugs(self) -> list:
         """Return available taste option slugs for current mode."""
         return [resolve_taste_slug(t) for t in self.current_mode_taste_options]

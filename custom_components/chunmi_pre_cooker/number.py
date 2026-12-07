@@ -8,6 +8,7 @@ from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
 from .const import DOMAIN
 from .coordinator import ChunmiCoordinator
+from .entity import ChunmiLockableEntity
 
 
 async def async_setup_entry(
@@ -20,7 +21,7 @@ async def async_setup_entry(
     async_add_entities([ChunmiHoldingDurationNumber(coordinator, config_entry)])
 
 
-class ChunmiHoldingDurationNumber(CoordinatorEntity[ChunmiCoordinator], NumberEntity):
+class ChunmiHoldingDurationNumber(ChunmiLockableEntity, CoordinatorEntity[ChunmiCoordinator], NumberEntity):
     """Number entity to adjust holding pressure duration (保压时间)."""
 
     _attr_has_entity_name = True

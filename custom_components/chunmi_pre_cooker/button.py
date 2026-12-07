@@ -8,6 +8,7 @@ from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
 from .const import DOMAIN
 from .coordinator import ChunmiCoordinator
+from .entity import ChunmiLockableEntity
 
 
 async def async_setup_entry(
@@ -45,7 +46,7 @@ class ChunmiCookerBaseButton(CoordinatorEntity[ChunmiCoordinator], ButtonEntity)
         }
 
 
-class ChunmiStartCookButton(ChunmiCookerBaseButton):
+class ChunmiStartCookButton(ChunmiLockableEntity, ChunmiCookerBaseButton):
     """Button to start cooking with currently selected mode."""
 
     _attr_translation_key = "start_cooking"
@@ -75,7 +76,7 @@ class ChunmiCancelCookButton(ChunmiCookerBaseButton):
         await self.coordinator.async_cancel_cooking()
 
 
-class ChunmiOpenLidJuiceButton(ChunmiCookerBaseButton):
+class ChunmiOpenLidJuiceButton(ChunmiLockableEntity, ChunmiCookerBaseButton):
     """Button to start 开盖收汁 directly."""
 
     _attr_translation_key = "open_lid_juice"
@@ -90,7 +91,7 @@ class ChunmiOpenLidJuiceButton(ChunmiCookerBaseButton):
         await self.coordinator.async_start_cooking("开盖收汁")
 
 
-class ChunmiKeepWarmButton(ChunmiCookerBaseButton):
+class ChunmiKeepWarmButton(ChunmiLockableEntity, ChunmiCookerBaseButton):
     """Button to start 保温 directly."""
 
     _attr_translation_key = "keep_warm"

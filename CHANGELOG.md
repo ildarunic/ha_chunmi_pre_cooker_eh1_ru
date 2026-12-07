@@ -1,5 +1,18 @@
 # Changelog
 
+## Unreleased
+
+- Add a five-stage cook progress card (heat → pressurise → hold → release →
+  done) with the current stage highlighted, plus hints and pressure/lock
+  warnings.
+- Make the status lock disable controls instead of hiding them: `select`,
+  `number`, start, keep-warm and sauté become `unavailable` while cooking, so
+  Home Assistant greys them out in every card; stop stays active.
+- Show the recipe text for the dish that is actually cooking, falling back to
+  the selected mode when idle.
+- Display `remaining_time` in minutes by default; document the
+  `total_remaining_seconds` attribute for unit-independent templates.
+
 ## 1.0.1 — 2026-12-07
 
 - Add Mijia cloud fallback for `set_start` / `cancel_cooking` through

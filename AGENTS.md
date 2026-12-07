@@ -71,9 +71,10 @@ obvious secrets and private addresses. A clean `git status` must not contain
 
 For UI changes, test in a live HA if available:
 
-1. `standby`: controls visible;
-2. `cooking`/`paused`/`delayed`: controls hidden, stop visible;
-3. `unknown`/`unavailable`: controls hidden with a warning.
+1. `standby`: controls active;
+2. `cooking`/`paused`/`delayed`: the lock warning is shown, controls stay
+   visible but are `unavailable` (greyed, not clickable), stop is active;
+3. `unknown`/`unavailable`: controls `unavailable` with a warning.
 
 Never fake a cooking run on a real device to test UI. Use state injection only if
 the user approves it and no command is sent to the cooker.

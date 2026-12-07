@@ -154,6 +154,8 @@ class ChunmiLeftTimeSensor(ChunmiBaseSensor):
     _attr_translation_key = "left_time"
     _attr_icon = "mdi:timer-sand"
     _attr_native_unit_of_measurement = UnitOfTime.SECONDS
+    # Display in minutes by default; users can switch to seconds in the UI.
+    _attr_suggested_unit_of_measurement = UnitOfTime.MINUTES
     _attr_device_class = SensorDeviceClass.DURATION
     _attr_suggested_display_precision = 0
 

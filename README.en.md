@@ -29,7 +29,7 @@ The fork solves two practical problems:
 - Auth-file reload + one retry after `MijiaAuthError`; no HA restart needed after
   scanning a new QR.
 - Russian integration translation and Lovelace templates.
-- Status-based UI lock: controls are hidden while cooking; only stop remains.
+- Status-based UI lock: while cooking, the settings and start buttons stay on screen but become unavailable, greyed out, and cannot be changed; only Stop remains usable. The same lock is enforced by the integration via `available = false`.
 - No custom firmware and no changes to the cooker's safety interlocks.
 
 ![Locked while cooking](docs/screenshots/dashboard-locked.png)

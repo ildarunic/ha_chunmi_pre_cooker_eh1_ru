@@ -33,8 +33,14 @@
 - Cloud fallback: `https://api.mijia.tech/app`, `sid=mijia`; success code `[1]`.
 - QR login is exposed as `camera.mijia_auth_qr_code` through an authenticated
   proxy, not via `/local`.
-- Status lock: controls visible in `standby` / `completed` / `keep_warm`; hidden
-  in `cooking` / `paused` / `delayed`; hidden on `unknown` / `unavailable`.
+- Status lock: controls active in `standby` / `completed` / `keep_warm`; during
+  `cooking` / `paused` / `delayed` they stay visible but the integration reports
+  them as `unavailable` (grey, not editable) and the cook view shows a lock
+  warning.
+- Cook progress card: five stages (preheat → pressurise → hold → release → done)
+  rendered with plain markdown + Jinja, no frontend resources.
+- `remaining_time` defaults to minutes (`suggested_unit_of_measurement`); use the
+  `total_remaining_seconds` attribute for unit-independent math.
 - Safety: stock firmware and interlocks; do not bypass; test with water, lid
   closed/locked, user present.
 
