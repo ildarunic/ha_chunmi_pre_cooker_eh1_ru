@@ -1,0 +1,46 @@
+name: Feature request
+description: Suggest a new mode, recipe, dashboard improvement, or porting idea.
+title: "[feature] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not include tokens, QR codes, auth files, real IPs/DIDs, or private logs.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - New recipe / text scenario
+        - Dashboard / Lovelace
+        - Status lock
+        - Cloud / auth
+        - Other cooker model
+        - Documentation
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does it solve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+    validations:
+      required: true
+  - type: textarea
+    id: safety
+    attributes:
+      label: Safety impact
+      description: Could this affect heating, pressure, lid, or lock behavior?
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Confirmation
+      options:
+        - label: I did not include secrets or personal data.
+          required: true

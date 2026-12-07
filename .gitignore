@@ -1,3 +1,7 @@
+# Local development data: secrets, working copies, dumps, backups.
+# Everything in local/ is intentionally never published.
+local/
+
 # Secrets and Home Assistant files
 .mijia.auth.json
 .mijia.auth.json.*

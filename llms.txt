@@ -1,0 +1,46 @@
+# Chunmi Pre Cooker EH1 — documentation map
+
+> Home Assistant integration and Lovelace dashboard for the Xiaomi Mijia Electric
+> Pressure Cooker 5L (`chunmi.pre_cooker.eh1`, YLG01CM).
+>
+> Main feature: a human-readable cooking scenario (timing, ingredients, steps,
+> tips) that follows the selected cooking mode. The project also adds a cloud
+> fallback for start/stop, a QR-based `mijia_auth` component, and a status-based
+> UI lock.
+
+## Start here
+
+- [README.md](README.md) — overview, screenshots, features, install summary.
+- [README.en.md](README.en.md) — short English overview.
+- [docs/install-human.md](docs/install-human.md) — step-by-step human install.
+- [docs/install-agents.md](docs/install-agents.md) — deterministic agent install
+  protocol (OpenCode, Claude Code, Codex, Cursor, etc.).
+- [docs/porting-other-cookers.md](docs/porting-other-cookers.md) — adapt to
+  another pressure cooker and its recipes.
+- [docs/device-research.md](docs/device-research.md) — protocol and firmware
+  research notes.
+- [AGENTS.md](AGENTS.md) — repository rules for AI agents.
+- [SECURITY.md](SECURITY.md) — secret handling and reporting.
+
+## Key facts
+
+- Integration domain: `chunmi_pre_cooker`.
+- HACS install: custom repository, category **Integration**. Only the main
+  integration is installed by HACS.
+- `mijia_auth` is in `extra_components/mijia_auth` and must be copied manually to
+  `<config>/custom_components/mijia_auth`.
+- Auth file: `<config>/.mijia.auth.json` (secret; never commit).
+- Cloud fallback: `https://api.mijia.tech/app`, `sid=mijia`; success code `[1]`.
+- QR login is exposed as `camera.mijia_auth_qr_code` through an authenticated
+  proxy, not via `/local`.
+- Status lock: controls visible in `standby` / `completed` / `keep_warm`; hidden
+  in `cooking` / `paused` / `delayed`; hidden on `unknown` / `unavailable`.
+- Safety: stock firmware and interlocks; do not bypass; test with water, lid
+  closed/locked, user present.
+
+## Do not
+
+- Do not publish tokens, QR codes, auth files, real IPs/DIDs, or HA tokens.
+- Do not start cooking unattended.
+- Do not copy `cookCode` to another model without verification.
+- Do not add `local/` to git.

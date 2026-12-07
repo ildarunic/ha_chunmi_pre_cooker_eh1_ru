@@ -1,0 +1,76 @@
+name: Bug report
+description: Something does not work in the integration, dashboard, or auth flow.
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Do not paste tokens, QR codes, `.mijia.auth.json`, real IPs, or full logs with secrets.**
+        Replace them with `<TOKEN>`, `<DID>`, `<IP>`, `<HA_URL>`.
+  - type: input
+    id: ha_version
+    attributes:
+      label: Home Assistant version
+      placeholder: "2026.12.0"
+    validations:
+      required: true
+  - type: input
+    id: integration_version
+    attributes:
+      label: Integration version
+      placeholder: "1.0.1"
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Installation / HACS
+        - Device not found / local miIO
+        - Cloud start / stop
+        - Mijia Auth / QR / token refresh
+        - Dashboard / Lovelace
+        - Status lock
+        - Recipes / text
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. ...
+        2. ...
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Redacted logs
+      description: Remove tokens, IPs, DIDs, cookies, and auth file contents.
+      render: text
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Safety
+      options:
+        - label: I did not include secrets, tokens, QR codes, or real addresses.
+          required: true
+        - label: I understand that pressure cooking is safety-critical and I will not bypass interlocks.
+          required: true

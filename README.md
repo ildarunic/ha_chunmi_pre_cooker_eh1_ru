@@ -1,153 +1,227 @@
-# Chunmi Pre Cooker EH1 — русский форк для Home Assistant
+# Chunmi Pre Cooker EH1
 
-Форк интеграции [`931122/chunmi_pre_cooker_eh1`](https://github.com/931122/chunmi_pre_cooker_eh1)
-для мультиварки-скороварки **Xiaomi Mijia Electric Pressure Cooker 5L**
-(`chunmi.pre_cooker.eh1`, YLG01CM, CN).
+[![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://hacs.xyz/docs/faq/custom_repositories/)
+[![Home Assistant](https://img.shields.io/badge/Home%20Assistant-2024.6%2B-18BCEE.svg)](https://www.home-assistant.io/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Open in HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=ildarunic&repository=ha_chunmi_pre_cooker_eh1_ru&category=integration)
 
-Основная проблема, которую решает форк: в стоке интеграция умеет только
-локальные miIO-команды, а прошивка отклоняет локальный `set_start` кодом `[4]`
-даже при закрытой и запертой крышке. Поэтому запуск приготовления из Home
-Assistant не работал вовсе.
+Интеграция Home Assistant для китайской мультиварки-скороварки **Xiaomi Mijia
+Electric Pressure Cooker 5L** (`chunmi.pre_cooker.eh1`, YLG01CM).
 
-## Что добавлено к апстриму
+Запускает приготовление из HA через облако Mijia, добавляет QR-авторизацию и
+показывает **текстовый сценарий готовки** для выбранного режима.
 
-| Изменение | Файлы |
+[English overview](README.en.md)
+
+![Дашборд «Скороварка»](docs/screenshots/dashboard-standby.png)
+
+> **Главная фишка — живой текстовый сценарий приготовления.**
+> Дашборд показывает не только кнопки, но и пошаговое описание блюда: время,
+> ингредиенты, порядок действий, совет и ссылку на похожий рецепт. Текст
+> меняется вместе с выбранным режимом.
+
+## Возможности
+
+- **Текстовый сценарий готовки** для каждого режима: прогрев → давление →
+  завершение, ингредиенты, шаги, советы.
+- **Запуск и остановка из Home Assistant.** Локальный `set_start` прошивка
+  отклоняет кодом `[4]`, поэтому интеграция автоматически повторяет вызов через
+  облако Mijia (`api.mijia.tech`, `sid=mijia`).
+- **QR-авторизация `mijia_auth`**: вход из интерфейса HA, ежедневное тихое
+  продление `serviceToken`, статус сессии, QR через защищённый `camera`-proxy.
+- **Без перезапуска после QR.** При `MijiaAuthError` интеграция перечитывает
+  auth-файл и повторяет запрос один раз.
+- **Защита от дурака.** Во время активного цикла настройки и кнопки запуска
+  скрыты, остаётся только «Остановить».
+- **Русский интерфейс**: перевод интеграции и шаблоны Lovelace.
+- **Без кастомной прошивки**: штатные предохранители и логика устройства не
+  меняются.
+
+## Скриншоты
+
+### Текстовый сценарий
+
+![Карточка текстового сценария](docs/screenshots/recipe-card.png)
+
+### Блокировка во время приготовления
+
+![Блокировка настроек](docs/screenshots/dashboard-locked.png)
+
+## Требования
+
+| Компонент | Требование |
 | --- | --- |
-| Запуск/остановка через облако Mijia `https://api.mijia.tech/app` (`sid=mijia`), если локальный вызов отклонён | `cloud.py`, `device.py` |
-| Отдельный компонент `mijia_auth`: проверка срока жизни сессии, ежедневное тихое обновление токена, QR-вход из интерфейса HA | `extra_components/mijia_auth/` |
-| Перечитывание auth-файла и один повтор запроса после `MijiaAuthError` — новый токен подхватывается без перезапуска HA | `device.py` |
-| Русский перевод интеграции | `translations/ru.json` |
-| Шаблоны Lovelace: карточка, полный дашборд «Скороварка», условная карточка QR-авторизации | `lovelace/` |
+| Home Assistant | 2024.6+ для интеграции; шаблон дашборда проверен на 2026.12 |
+| HACS | Для установки интеграции (или ручная установка) |
+| Устройство | `chunmi.pre_cooker.eh1`, IP в одной сети с HA |
+| Доступ | `token` (32 hex), `DID` |
+| Аккаунт | Mi Home для QR-входа |
+| Файлы | `<config>/.mijia.auth.json` для облачного запуска |
 
-Локальное чтение состояния, рецепты, режимы, таймеры и все предохранители
-устройства не менялись. Облако используется **только** как транспорт для
-команд, которые прошивка принимает по локальной сети с ограничениями.
+## Установка
 
-## Установка интеграции
+### HACS (рекомендуется)
 
-### HACS (custom repository)
+[![Open in HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=ildarunic&repository=ha_chunmi_pre_cooker_eh1_ru&category=integration)
 
 1. HACS → меню «⋮» → **Custom repositories**.
-2. Добавить `https://github.com/ildarunic/ha_chunmi_pre_cooker_eh1_ru`,
+2. Добавьте `https://github.com/ildarunic/ha_chunmi_pre_cooker_eh1_ru`,
    категория **Integration**.
-3. Установить **Chunmi Pre Cooker** и перезапустить Home Assistant.
+3. Установите **Chunmi Pre Cooker**.
+4. Перезапустите Home Assistant.
+
+> Custom repository работает сразу после публикации. Для **HACS default store /
+> Marketplace** репозиторий подготовлен (`hacs.json`, manifest, offline
+> validation), но включение требует отдельного PR в
+> [`hacs/default`](https://github.com/hacs/default).
 
 ### Вручную
 
-Скопировать `custom_components/chunmi_pre_cooker` в
-`<config>/custom_components/chunmi_pre_cooker` и перезапустить Home Assistant.
-
-Дальше: **Настройки → Устройства и службы → Добавить интеграцию → Chunmi**
-(нужны IP, token и DID устройства).
-
-## Запуск через облако
-
-Для старта нужен файл авторизации Xiaomi — по умолчанию
-`/config/.mijia.auth.json`. Интеграция уходит в облако только тогда, когда
-локальный вызов вернул отказ.
-
-Как это выглядит в работе:
-
-1. `button.<device>_start_cooking` → локальный `set_start`;
-2. прошивка отвечает `[4]` → тот же `set_start` уходит через
-   `api.mijia.tech/app` с `sid=mijia`;
-3. облако отвечает `[1]` → устройство переходит в `cooking` / `preheating`;
-4. `button.<device>_stop_cooking` → `cancel_cooking` → `standby`.
-
-Если облако вернуло ошибку авторизации, интеграция бросает `MijiaAuthError`,
-один раз перечитывает auth-файл и повторяет запрос. Сканировать QR и
-перезапускать HA при этом не нужно.
-
-## Mijia Auth
-
-Компонент живёт в `extra_components/mijia_auth` и ставится **вручную**:
-HACS из одного репозитория умеет устанавливать только одну интеграцию, поэтому
-он не входит в `custom_components/`.
-
 ```text
-extra_components/mijia_auth  ->  <config>/custom_components/mijia_auth
+custom_components/chunmi_pre_cooker
+  ->  <config>/custom_components/chunmi_pre_cooker
 ```
 
-Перезапустить HA, затем **Настройки → Устройства и службы → Добавить
-интеграцию → Mijia Auth**.
+Перезапустите Home Assistant.
 
-Настройки:
+### Mijia Auth
 
-| Параметр | По умолчанию | Назначение |
-| --- | --- | --- |
-| Путь к auth-файлу | `/config/.mijia.auth.json` | Файл с `serviceToken`, `ssecurity`, `passToken`, `expireTime` |
-| Локаль | `en_GB` | Значение для сервиса аккаунта Xiaomi (для RU/CN аккаунтов работает `en_GB`) |
-| Путь к дашборду | `/lovelace` | Ссылка в уведомлениях, меняется через **Настроить** |
+`mijia_auth` ставится отдельно: HACS устанавливает из одного репозитория только
+одну интеграцию.
 
-Сущности:
+```text
+extra_components/mijia_auth
+  ->  <config>/custom_components/mijia_auth
+```
 
-- `sensor.mijia_auth_auth_status` — `ok`, `expiring`, `expired`,
-  `qr_pending`, `qr_ready`, `error`; атрибуты `expires_at`, `days_left`,
-  `last_error`;
-- `button.mijia_auth_sign_in_again` — запросить QR;
-- `button.mijia_auth_refresh_token` — тихое обновление токена;
-- `camera.mijia_auth_qr_code` — сам QR, отдаётся через защищённый camera-proxy
-  Home Assistant, а не через публичный `/local`.
+Перезапустите HA и добавьте интеграцию **Mijia Auth**.
 
-Сценарий восстановления доступа:
+### Дашборд
 
-1. токен истекает → в HA появляется уведомление, статус `expired`;
-2. нажать «Войти заново» → статус `qr_ready`, в карточке появляется QR;
-3. отсканировать QR в приложении Mi Home (около 2 минут на скан);
-4. auth-файл обновляется атомарно, статус возвращается в `ok`.
+В `lovelace/` лежат:
 
-Пока сессия жива, компонент раз в сутки молча продлевает `serviceToken`
-через `passToken`, поэтому QR нужен только при отзыве сессии.
+- `cooker-card.yaml` — компактная карточка, замените `<device>` на свой префикс;
+- `cooker-dashboard.yaml` — полный вид «Скороварка» (в примере префикс
+  `kukhnia_risovarka_agava_`);
+- `mijia-auth-card.yaml` — отдельная условная карточка QR-авторизации.
 
-## Дашборд
+Полный вид можно залить скриптом:
 
-Файлы в `lovelace/`:
+```powershell
+py -3 scripts/deploy-cooker-dashboard-view.py --dry-run
+py -3 scripts/deploy-cooker-dashboard-view.py --storage-dir <config>/.storage
+```
 
-- `cooker-card.yaml` — компактная карточка, вместо `<device>` подставьте свои
-  entity_id (суффиксы зависят от языка интерфейса);
-- `cooker-dashboard.yaml` — готовый вид «Скороварка»: состояние, управление,
-  безопасность, рецепт под выбранный режим и условная карточка авторизации;
-- `mijia-auth-card.yaml` — только условная карточка QR-авторизации, если она
-  нужна отдельно.
+Скрипт читает `HA_URL`/`HA_TOKEN` из переменных окружения или из
+`local/private/ha.env`, проверяет все `entity_id` и сохраняет только один вид.
 
-Условная карточка показывается только при `sensor.mijia_auth_auth_status != 'ok'`,
-поэтому в обычном состоянии дашборд не засоряется.
+## Настройка
 
-Настройки (режим, вкус/текстура, время под давлением) и кнопки запуска видны
-только в `standby`, `completed` и `keep_warm`. Во время `cooking`, `paused` и
-`delayed` они скрыты, остаётся только «Остановить»; при `unknown`/`unavailable`
-настройки тоже скрыты. Это защита от случайного изменения программы во время
-приготовления. Ограничение действует **только на веб-интерфейс**: прямые
-сервисные вызовы из автоматизаций и других панелей она не блокирует.
+1. **Настройки → Устройства и службы → Добавить интеграцию → Chunmi.**
+2. Введите IP, token и DID. DID можно оставить пустым — он читается из
+   handshake.
+3. Добавьте **Mijia Auth** и нажмите **«Войти заново»**.
+4. Отсканируйте QR в Mi Home; статус станет `ok`.
+5. Установите дашборд и замените префикс `entity_id`.
+6. Проверьте чтение статуса, крышки и замка.
+
+Подробно: [docs/install-human.md](docs/install-human.md).
+
+## Сущности
+
+| Платформа | Сущности |
+| --- | --- |
+| `sensor` | `status`, `cooking_phase`, `remaining_time`, `cooker_temperature`, `current_pressure`, `current_recipe`, `lid_status`, `lid_lock_status` |
+| `select` | `cooking_mode`, `taste_preference` |
+| `number` | `holding_duration` |
+| `button` | `start_cooking`, `stop_cooking`, `keep_warm`, `open_lid_saute` |
+| `mijia_auth` | `sensor.mijia_auth_auth_status`, `button.mijia_auth_sign_in_again`, `button.mijia_auth_refresh_token`, `camera.mijia_auth_qr_code` |
+
+Точный префикс `<device>` зависит от имени устройства и языка интерфейса.
+
+## Сервисы
+
+| Сервис | Назначение |
+| --- | --- |
+| `chunmi_pre_cooker.start_cooking` | Запуск с параметрами `mode`, `taste`, `duration`, `cook_code`, `name` |
+| `chunmi_pre_cooker.cancel_cooking` | Остановка текущей программы или подогрева |
+
+## Текстовые сценарии готовки
+
+Для выбранного режима дашборд показывает:
+
+- тип блюда и примерное время;
+- ингредиенты;
+- пошаговый процесс;
+- совет;
+- ссылку на похожий рецепт.
+
+Текст выбирается по `select.<device>_cooking_mode` и живёт в
+`lovelace/cooker-dashboard.yaml` (Jinja-блок по slug режима). База рецептов —
+в `custom_components/chunmi_pre_cooker/recipes.py` и `recipe_details.py`.
+Формулировки можно править без изменения Python-логики устройства.
+
+## Защита от дурака
+
+| Статус | Поведение |
+| --- | --- |
+| `standby`, `completed`, `keep_warm` | Доступны режим, вкус/текстура, время, старт, подогрев и жарка |
+| `cooking`, `paused`, `delayed` | Настройки и кнопки запуска скрыты; видна карточка «🔒 Настройки заблокированы» и «Остановить» |
+| `unknown`, `unavailable` | Настройки скрыты, показано предупреждение о недоступности |
+
+Ограничение действует **только на веб-интерфейс**: прямые сервисные вызовы из
+автоматизаций и других панелей не блокируются.
 
 ## Безопасность
 
-- Скороварка управляет нагревом и давлением. Форк **не** обходит предохранители:
-  локальная и облачная команды уходят в штатную прошивку, которая сама решает,
+- Скороварка управляет нагревом и давлением. Проект **не** обходит
+  предохранители: команда уходит в штатную прошивку, которая сама решает,
   можно ли стартовать.
 - Запускайте только с водой (или водой с продуктами), с закрытой и запертой
   крышкой, и не оставляйте процесс без присмотра.
-- QR-код авторизации — это ключ входа в аккаунт: кто отсканирует первым, тот
-  получит сессию. Поэтому он отдаётся только через аутентифицированный
-  camera-proxy.
+- `set_start` использует `cookCode` — профиль нагрева, привязанный к модели.
+  Не переносите его на другую скороварку без проверки.
 - `/config/.mijia.auth.json` содержит `serviceToken`, `ssecurity` и `passToken`.
-  Не коммитьте его, не публикуйте и не вставляйте в issue. Компонент никогда не
-  пишет токены в лог.
+  Не коммитьте его, не публикуйте и не вставляйте в issue.
+- QR-код авторизации — ключ входа в аккаунт. Он отдаётся только через
+  аутентифицированный `camera`-proxy Home Assistant.
 
 ## Ограничения
 
 - Эндпоинты Xiaomi (`account.xiaomi.com`, `api.mijia.tech`) не документированы и
-  могут измениться в любой момент. Старый шлюз `api.io.mi.com` с `sid=xiaomiio`
-  уже отвечает `-127 client withdraw`.
-- QR-вход требует приложение Mi Home на телефоне с тем же аккаунтом Xiaomi.
+  могут измениться.
+- QR-вход требует приложение Mi Home на телефоне с тем же аккаунтом.
 - Капча и 2FA в QR-потоке не обрабатываются.
 - Срок жизни сессии ~30 дней; при отзыве `passToken` нужен ручной QR.
-- Интеграция не переводит интерфейс самой скороварки: речь только о Home
-  Assistant.
+- Интеграция не переводит интерфейс самой скороварки.
+- HACS устанавливает только основную интеграцию; `mijia_auth` ставится вручную.
 
-## Атрибуция и лицензия
+## Другие модели
 
-Форк основан на [`931122/chunmi_pre_cooker_eh1`](https://github.com/931122/chunmi_pre_cooker_eh1)
-(MIT). Оригинальный копирайт сохранён в [LICENSE](LICENSE).
+Проект можно использовать как каркас для другой miIO-скороварки: заменить карты
+статусов/режимов/вкусов, `cookCode`, сигнатуру `set_start`, каталог рецептов и
+Jinja-тексты дашборда.
+
+Подробно: [docs/porting-other-cookers.md](docs/porting-other-cookers.md).
+
+## Для AI-агентов
+
+- [docs/install-agents.md](docs/install-agents.md) — пошаговый протокол для
+  OpenCode, Claude Code, Codex, Cursor и других агентов;
+- [AGENTS.md](AGENTS.md) — правила репозитория;
+- [llms.txt](llms.txt) — карта документации для LLM.
+
+## Поддержка
+
+- Баги и предложения: [Issues](https://github.com/ildarunic/ha_chunmi_pre_cooker_eh1_ru/issues).
+- Перед созданием issue прочитайте [docs/install-human.md](docs/install-human.md).
+- Удалите из логов токены, IP, DID, QR и содержимое auth-файла.
+- Это community-проект, не связанный с Xiaomi/Mijia.
+
+## Лицензия
+
+MIT. Оригинальный копирайт upstream
+[`931122/chunmi_pre_cooker_eh1`](https://github.com/931122/chunmi_pre_cooker_eh1)
+сохранён в [LICENSE](LICENSE).
 
 Не связано с Xiaomi, Mijia или Mi Home. Используйте на свой риск.
