@@ -15,6 +15,15 @@ cards:
       ## Скороварка Xiaomi (Chunmi EH1)
       Управление и состояние устройства.
 
+  # Стоп доступен всегда.
+  - type: entities
+    title: Остановка
+    show_header_toggle: false
+    entities:
+      - entity: button.<device>_stop_cooking
+        name: Остановить приготовление
+        icon: mdi:stop-circle
+
   - type: glance
     title: Состояние
     columns: 3
@@ -71,17 +80,6 @@ cards:
                   - from: 100
                     color: red
                     label: Смертельно
-          - type: tile
-            entity: sensor.<device>_cooker_temperature
-            name: ''
-            show_entity_picture: false
-            hide_state: false
-            vertical: false
-            features:
-              - type: trend-graph
-                hours_to_show: 2
-                detail: true
-            features_position: inline
       - type: vertical-stack
         cards:
           - square: false
@@ -114,18 +112,7 @@ cards:
                   - from: 70
                     color: red
                     label: Предел
-                min: -10
-          - type: tile
-            entity: sensor.<device>_current_pressure
-            name: ''
-            show_entity_picture: false
-            hide_state: false
-            vertical: false
-            features:
-              - type: trend-graph
-                hours_to_show: 2
-                detail: true
-            features_position: inline
+                min: -20
 
   # Дорожная карта этапов: текущий этап подсвечен, пройденные — зелёные.
   - type: markdown
@@ -277,15 +264,6 @@ cards:
       - entity: button.<device>_open_lid_saute
         name: Выпаривание без крышки
         icon: mdi:pot-steam-outline
-
-  # Стоп доступен всегда.
-  - type: entities
-    title: Остановка
-    show_header_toggle: false
-    entities:
-      - entity: button.<device>_stop_cooking
-        name: Остановить приготовление
-        icon: mdi:stop-circle
 
   - type: entities
     title: Безопасность

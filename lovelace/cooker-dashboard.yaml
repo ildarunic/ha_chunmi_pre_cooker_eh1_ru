@@ -14,6 +14,15 @@ views:
           ## Скороварка Xiaomi (Chunmi EH1)
           Перед запуском под давлением убедитесь, что крышка закрыта, а ручка повёрнута до блокировки.
 
+      # Стоп доступен всегда, в любом состоянии.
+      - type: entities
+        title: Остановка
+        show_header_toggle: false
+        entities:
+          - entity: button.kukhnia_risovarka_agava_stop_cooking
+            name: Остановить приготовление
+            icon: mdi:stop-circle
+
       - type: glance
         title: Состояние
         columns: 3
@@ -74,17 +83,6 @@ views:
                       - from: 100
                         color: red
                         label: Смертельно
-              - type: tile
-                entity: sensor.kukhnia_risovarka_agava_cooker_temperature
-                name: ''
-                show_entity_picture: false
-                hide_state: false
-                vertical: false
-                features:
-                  - type: trend-graph
-                    hours_to_show: 2
-                    detail: true
-                features_position: inline
           - type: vertical-stack
             cards:
               - square: false
@@ -117,18 +115,7 @@ views:
                       - from: 70
                         color: red
                         label: Предел
-                    min: -10
-              - type: tile
-                entity: sensor.kukhnia_risovarka_agava_current_pressure
-                name: ''
-                show_entity_picture: false
-                hide_state: false
-                vertical: false
-                features:
-                  - type: trend-graph
-                    hours_to_show: 2
-                    detail: true
-                features_position: inline
+                    min: -20
 
       # Дорожная карта приготовления в стиле Mi Home: пять этапов, текущий
       # подсвечен. Только markdown + Jinja, без custom-карточек и ресурсов.
@@ -306,15 +293,6 @@ views:
           - entity: button.kukhnia_risovarka_agava_open_lid_saute
             name: Жарка/выпаривание без крышки
             icon: mdi:pot-steam-outline
-
-      # Стоп доступен всегда, в любом состоянии.
-      - type: entities
-        title: Остановка
-        show_header_toggle: false
-        entities:
-          - entity: button.kukhnia_risovarka_agava_stop_cooking
-            name: Остановить приготовление
-            icon: mdi:stop-circle
 
       # Условная карточка авторизации Mijia: показывается, когда сессия не ok.
       - type: conditional

@@ -3,9 +3,9 @@
 ## Unreleased
 
 - Add temperature and pressure gauges with colored zones, needles and the
-  current zone label in the gauge centre; a `tile` card under each gauge shows
-  the numeric value and a 2-hour trend graph (built-in cards, no frontend
-  resources).
+  current zone label in the gauge centre; the pressure gauge starts at −20 kPa
+  so the vacuum zone is not clipped. Built-in cards only, no frontend
+  resources.
 - Show the remaining time against the mode estimate and the planned pressure
   hold under the corresponding roadmap stage.
 - Add a five-stage cook progress card (heat → pressurise → hold → release →
