@@ -37,6 +37,63 @@ views:
             name: Рецепт
             icon: mdi:silverware-fork-knife
 
+      # Две шкалы рядом. Важно: у сегментов НЕ задан label — иначе HA рисует
+      # подпись сегмента вместо числового значения. Цвета — темы HA.
+      - type: grid
+        columns: 2
+        square: false
+        cards:
+          - type: gauge
+            entity: sensor.kukhnia_risovarka_agava_cooker_temperature
+            name: Температура
+            unit: °C
+            min: -10
+            max: 120
+            needle: true
+            segments:
+              - from: -10
+                color: light-blue
+              - from: 10
+                color: light-green
+              - from: 42
+                color: amber
+              - from: 60
+                color: orange
+              - from: 80
+                color: deep-orange
+              - from: 100
+                color: red
+          - type: gauge
+            entity: sensor.kukhnia_risovarka_agava_current_pressure
+            name: Давление
+            unit: кПа
+            min: 0
+            max: 80
+            needle: true
+            segments:
+              - from: 0
+                color: light-blue
+              - from: 10
+                color: light-green
+              - from: 40
+                color: amber
+              - from: 60
+                color: orange
+              - from: 70
+                color: red
+
+      # Подписи текущих зон. Встроенная gauge-карточка показывает либо число,
+      # либо label сегмента — поэтому число остаётся в шкале, а зона тут.
+      - type: markdown
+        content: |
+          {% set t_raw = states('sensor.kukhnia_risovarka_agava_cooker_temperature') %}
+          {% set p_raw = states('sensor.kukhnia_risovarka_agava_current_pressure') %}
+          {% set t = t_raw | float(0) %}
+          {% set p = p_raw | int(0) %}
+          {% set t_zone = '—' if t_raw in ['unknown', 'unavailable'] else ('Пусть согреется' if t < 10 else ('Остыло' if t < 42 else ('Опасно' if t < 60 else ('Горячо' if t < 80 else ('Не подходи!' if t < 100 else 'Смертельно'))))) %}
+          {% set p_zone = '—' if p_raw in ['unknown', 'unavailable'] else ('нет давления' if p < 10 else ('набор' if p < 40 else ('рабочее' if p < 60 else ('высокое' if p < 70 else 'предел')))) %}
+          🌡️ **Температура:** {{ t_zone }} · 💨 **Давление:** {{ p_zone }}
+
       # Дорожная карта приготовления в стиле Mi Home: пять этапов, текущий
       # подсвечен. Только markdown + Jinja, без custom-карточек и ресурсов.
       - type: markdown
@@ -45,6 +102,7 @@ views:
           {% set st = states('sensor.kukhnia_risovarka_agava_status') %}
           {% set secs = state_attr('sensor.kukhnia_risovarka_agava_remaining_time', 'total_remaining_seconds') | int(0) %}
           {% set mins = (secs / 60) | round(0) | int %}
+          {% set total = state_attr('sensor.kukhnia_risovarka_agava_remaining_time', 'preset_estimated_total_minutes') | int(0) %}
           {% set kpa = states('sensor.kukhnia_risovarka_agava_current_pressure') | int(0) %}
           {% set hold_raw = state_attr('sensor.kukhnia_risovarka_agava_remaining_time', 'selected_holding_duration') %}
           {% set hold = (hold_raw | string | replace(' 分钟', '') | int(0)) if hold_raw else (states('number.kukhnia_risovarka_agava_holding_duration') | int(0)) %}
@@ -79,7 +137,8 @@ views:
           } %}
           {% set lvl = levels.get(ph, 0) %}
           {% if st in ['unknown', 'unavailable'] %}{% set lvl = 0 %}{% endif %}
-          {% set steps = [('Разогрев', 1), ('Набор давления', 2), ('Под давлением', 3), ('Сброс давления', 4), ('Готово', 5)] %}
+          {% set hold_note = ('план ~' ~ hold ~ ' мин') if hold > 0 and lvl in [1, 2, 3, 4] else '' %}
+          {% set steps = [('Разогрев', 1, ''), ('Набор давления', 2, ''), ('Под давлением', 3, hold_note), ('Сброс давления', 4, ''), ('Готово', 5, '')] %}
 
           ## Ход приготовления
           {% if st in ['unknown', 'unavailable'] %}
@@ -87,11 +146,11 @@ views:
           {% elif st == 'standby' and lvl == 0 %}
           **Приготовление не запущено.** Выберите режим и нажмите «Начать приготовление» — здесь будет виден текущий этап.
           {% else %}
-          **Сейчас:** {{ ph_ru }}{% if st == 'paused' %} · ⏸ пауза{% elif st == 'delayed' %} · ⏰ отложенный старт{% endif %}{% if secs > 0 and lvl in [1, 2, 3, 4] %} · осталось {% if mins >= 1 %}~{{ mins }} мин{% else %}<1 мин{% endif %}{% endif %}
+          **Сейчас:** {{ ph_ru }}{% if st == 'paused' %} · ⏸ пауза{% elif st == 'delayed' %} · ⏰ отложенный старт{% endif %}{% if secs > 0 and lvl in [1, 2, 3, 4] %} · осталось {% if mins >= 1 %}~{{ mins }} мин{% if total >= mins + 1 and total < 1440 %} из ~{{ total }} мин{% endif %}{% else %}<1 мин{% endif %}{% endif %}
           {% endif %}
 
           <table role="presentation" width="100%">
-          <tr>{% for name, n in steps %}<td align="center" valign="top" width="20%">{% if lvl > n %}<font color="#4caf50">──●──</font>{% elif lvl == n %}<font color="#ff9800">──◉──</font>{% else %}<font color="#9e9e9e">──○──</font>{% endif %}<br>{% if lvl == n %}<font color="#ff9800"><b>{{ name }}</b></font>{% elif lvl > n %}<font color="#4caf50">{{ name }}</font>{% else %}<font color="#9e9e9e">{{ name }}</font>{% endif %}</td>{% endfor %}</tr>
+          <tr>{% for name, n, note in steps %}<td align="center" valign="top" width="20%">{% if lvl > n %}<font color="#4caf50">──●──</font>{% elif lvl == n %}<font color="#ff9800">──◉──</font>{% else %}<font color="#9e9e9e">──○──</font>{% endif %}<br>{% if lvl == n %}<font color="#ff9800"><b>{{ name }}</b></font>{% elif lvl > n %}<font color="#4caf50">{{ name }}</font>{% else %}<font color="#9e9e9e">{{ name }}</font>{% endif %}{% if note %}<br><font color="#9e9e9e" size="2">{{ note }}</font>{% endif %}</td>{% endfor %}</tr>
           </table>
 
           {% if st in ['unknown', 'unavailable'] %}

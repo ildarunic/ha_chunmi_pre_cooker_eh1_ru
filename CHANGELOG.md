@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Add temperature and pressure gauges with colored zones, needles and a live
+  zone caption (built-in `gauge` + `markdown`, no frontend resources).
+- Show the remaining time against the mode estimate and the planned pressure
+  hold under the corresponding roadmap stage.
 - Add a five-stage cook progress card (heat → pressurise → hold → release →
   done) with the current stage highlighted, plus hints and pressure/lock
   warnings.
