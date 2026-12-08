@@ -19,7 +19,7 @@ The fork solves two practical problems:
    step process, tips, and a link to a similar recipe. The text follows the
    selected cooking mode.
 
-![Dashboard](docs/screenshots/dashboard-standby.png)
+![Dashboard](docs/screenshots/dashboard-standby.png?v=20261208)
 
 ## Features
 
@@ -32,7 +32,7 @@ The fork solves two practical problems:
 - Status-based UI lock: while cooking, the settings and start buttons stay on screen but become unavailable, greyed out, and cannot be changed; only Stop remains usable. The same lock is enforced by the integration via `available = false`.
 - No custom firmware and no changes to the cooker's safety interlocks.
 
-![Locked while cooking](docs/screenshots/dashboard-locked.png)
+![Locked while cooking](docs/screenshots/dashboard-locked.png?v=20261208)
 
 ## Requirements
 

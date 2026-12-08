@@ -13,7 +13,7 @@ Electric Pressure Cooker 5L** (`chunmi.pre_cooker.eh1`, YLG01CM).
 
 [English overview](README.en.md)
 
-![Дашборд «Скороварка»](docs/screenshots/dashboard-standby.png)
+![Дашборд «Скороварка»](docs/screenshots/dashboard-standby.png?v=20261208)
 
 > **Главная фишка — живой текстовый сценарий приготовления.**
 > Дашборд показывает не только кнопки, но и пошаговое описание блюда: время,
@@ -48,11 +48,11 @@ Electric Pressure Cooker 5L** (`chunmi.pre_cooker.eh1`, YLG01CM).
 
 ### Текстовый сценарий
 
-![Карточка текстового сценария](docs/screenshots/recipe-card.png)
+![Карточка текстового сценария](docs/screenshots/recipe-card.png?v=20261208)
 
 ### Блокировка во время приготовления
 
-![Блокировка настроек](docs/screenshots/dashboard-locked.png)
+![Блокировка настроек](docs/screenshots/dashboard-locked.png?v=20261208)
 
 ## Требования
 
@@ -208,7 +208,7 @@ py -3 scripts/deploy-cooker-dashboard-view.py --storage-dir <config>/.storage
 
 ## Шкалы
 
-![Шкалы температуры и давления](docs/screenshots/gauges.png)
+![Шкалы температуры и давления](docs/screenshots/gauges.png?v=20261208)
 
 Две штатные `gauge`-карточки: цветовые зоны, стрелка и подпись текущей зоны в
 центре — «Дубак прям!», «Нормально», «Опасно», «Горячо», «Не подходи!»,

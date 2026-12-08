@@ -166,7 +166,9 @@ def check_readme_images() -> None:
         target = match.group(1).strip()
         if target.startswith(("http://", "https://", "#")):
             continue
-        if not (ROOT / target).is_file():
+        # Ignore cache-busting suffixes like ?v=... or #anchor.
+        path = target.split("#", 1)[0].split("?", 1)[0]
+        if not (ROOT / path).is_file():
             errors.append(f"README.md: screenshot not found: {target}")
 
 
