@@ -4,7 +4,7 @@
 (`chunmi.pre_cooker.eh1`, YLG01CM): запуск через облако Mijia, QR-авторизация и
 русский дашборд с текстовыми сценариями готовки.
 
-![Дашборд](docs/screenshots/dashboard-standby.png?v=20261208)
+![Дашборд](docs/screenshots/dashboard.png)
 
 ## Главное
 
